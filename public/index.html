@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Comandos</title>
+  <script>
+    (function() {
+      var t = localStorage.getItem('mc-theme');
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.setAttribute('data-theme', t);
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/diagramas.css">
+  <link rel="stylesheet" href="/css/contas.css">
+  <link rel="stylesheet" href="/css/publicacoes.css">
+  <link rel="stylesheet" href="/css/customizacoes.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon" title="Meus Comandos">
+          <span data-icon="logo" data-icon-size="32"></span>
+        </div>
+      </div>
+      <nav class="sidebar-nav sidebar-nav-main">
+        <button class="nav-btn active" data-page="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-btn" data-page="tarefas">
+          <span class="nav-icon" data-icon="tasks"></span>
+          <span class="nav-label">Minhas Tarefas</span>
+        </button>
+        <button class="nav-btn" data-page="customizacoes">
+          <span class="nav-icon" data-icon="fileText"></span>
+          <span class="nav-label">Customizações</span>
+        </button>
+        <button class="nav-btn" data-page="listagem">
+          <span class="nav-icon" data-icon="list"></span>
+          <span class="nav-label">Meus Comandos</span>
+        </button>
+        <button class="nav-btn" data-page="acessos">
+          <span class="nav-icon" data-icon="key" data-icon-size="20"></span>
+          <span class="nav-label">Acessos</span>
+        </button>
+        <button class="nav-btn" data-page="agendamentos">
+          <span class="nav-icon" data-icon="calendar"></span>
+          <span class="nav-label">Agendamentos</span>
+        </button>
+        <button class="nav-btn" data-page="passoapasso">
+          <span class="nav-icon" data-icon="route"></span>
+          <span class="nav-label">Passo a Passo</span>
+        </button>
+        <button class="nav-btn" data-page="diagramas">
+          <span class="nav-icon" data-icon="flowchart"></span>
+          <span class="nav-label">Diagramas</span>
+        </button>
+        <button class="nav-btn" data-page="contas">
+          <span class="nav-icon" data-icon="wallet"></span>
+          <span class="nav-label">Meu Financeiro</span>
+        </button>
+        <button class="nav-btn" data-page="publicacoes">
+          <span class="nav-icon" data-icon="upload"></span>
+          <span class="nav-label">Controle Publicações</span>
+        </button>
+      </nav>
+      <nav class="sidebar-nav sidebar-nav-footer">
+        <button type="button" class="nav-btn nav-btn-utility" id="btn-theme-toggle" title="Alternar tema claro/escuro">
+          <span class="nav-icon" id="theme-toggle-icon" data-icon="sun"></span>
+          <span class="nav-label" id="theme-toggle-label">Tema claro</span>
+        </button>
+        <button type="button" class="nav-btn" data-page="configuracoes" title="Configurações">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Configurações</span>
+        </button>
+        <button type="button" class="nav-btn nav-btn-logout nav-btn-utility" id="btn-logout" title="Sair do sistema">
+          <span class="nav-icon" data-icon="logout"></span>
+          <span class="nav-label">Sair</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="content">
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active dash-page">
+        <div class="dash-toolbar">
+          <div class="dash-toolbar-title">
+            <h2>Dashboard</h2>
+            <span class="dash-period-label" id="dash-period-label"></span>
+          </div>
+          <div class="dash-kpis" id="dash-summary">
+            <div class="dash-kpi dash-kpi-total">
+              <span class="dash-kpi-val" id="dash-val-total">0</span>
+              <span class="dash-kpi-lbl">Total</span>
+            </div>
+            <div class="dash-kpi dash-kpi-done">
+              <span class="dash-kpi-val" id="dash-val-concluidas">0</span>
+              <span class="dash-kpi-lbl">Concluídas</span>
+            </div>
+            <div class="dash-kpi dash-kpi-pending">
+              <span class="dash-kpi-val" id="dash-val-pendentes">0</span>
+              <span class="dash-kpi-lbl">Pendentes</span>
+            </div>
+          </div>
+          <div class="dash-period-filter filters">
+            <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-export-sheets-dashboard" title="Exportar para Google Sheets">Exportar Sheets</button>
+            <select id="dash-mes" class="input" aria-label="Mês"></select>
+            <select id="dash-ano" class="input" aria-label="Ano"></select>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-panel">
+            <h3 class="dash-panel-title">Visão geral</h3>
+            <div class="dash-panel-body dash-panel-overview">
+              <div class="dash-donut-wrap">
+                <canvas id="chart-resumo"></canvas>
+                <div class="dash-donut-center">
+                  <span class="dash-donut-total" id="dash-donut-total">0</span>
+                  <span class="dash-donut-label">total</span>
+                </div>
+              </div>
+              <div class="dash-legend dash-legend-inline" id="dash-legend-resumo"></div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h3 class="dash-panel-title">Por tipo de tarefa</h3>
+            <div class="dash-panel-body dash-panel-chart">
+              <canvas id="chart-por-tipo"></canvas>
+            </div>
+          </div>
+
+          <div class="dash-panel dash-panel-wide">
+            <h3 class="dash-panel-title">Rendimento mensal <span class="dash-panel-hint">últimos 6 meses</span></h3>
+            <div class="dash-panel-body dash-panel-chart">
+              <canvas id="chart-comparativo"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LISTAGEM -->
+      <!-- CENTRAL DE COMANDOS -->
+      <section id="page-listagem" class="page cmd-page">
+        <div class="cmd-header">
+          <div class="cmd-header-info">
+            <h2>Central de Comandos</h2>
+            <p class="cmd-subtitle">Gerencie scripts, comandos MongoDB, runbooks e rotinas de suporte.</p>
+          </div>
+          <div class="cmd-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-nova-categoria">
+              <span data-icon="plus" data-icon-size="14"></span> Nova categoria
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-novo-comando">
+              <span data-icon="plus" data-icon-size="14"></span> Novo comando
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-sheets-comandos" title="Exportar para Google Sheets">
+              <span data-icon="fileText" data-icon-size="14"></span> Exportar Sheets
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-runbook" title="Gerar runbook no Google Docs">
+              <span data-icon="fileText" data-icon-size="14"></span> Gerar runbook
+            </button>
+          </div>
+        </div>
+
+        <div class="cmd-toolbar">
+          <div class="cmd-search-wrap">
+            <span class="cmd-search-icon" data-icon="search" data-icon-size="16"></span>
+            <input type="search" id="filter-busca" class="input cmd-search-input" placeholder="Buscar comando, sistema, categoria ou tag..." autocomplete="off">
+          </div>
+          <select id="filter-sistema" class="input cmd-filter-select">
+            <option value="">Todos os sistemas</option>
+            <option value="VendaERP">VendaERP</option>
+            <option value="eSaaS">eSaaS</option>
+          </select>
+          <select id="filter-categoria" class="input cmd-filter-select">
+            <option value="">Todas as categorias</option>
+          </select>
+          <select id="filter-ordenar" class="input cmd-filter-select">
+            <option value="recent">Ordenar por: Mais recentes</option>
+            <option value="oldest">Mais antigos</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+        </div>
+
+        <div id="cmd-category-pills" class="cmd-category-pills"></div>
+
+        <div id="commands-list" class="commands-grid"></div>
+        <p id="commands-empty" class="cmd-empty hidden">Nenhum comando encontrado.</p>
+
+        <div class="cmd-pagination" id="cmd-pagination">
+          <span class="cmd-pagination-info" id="cmd-pagination-info">Mostrando 0 de 0 comandos</span>
+          <div class="cmd-pagination-controls">
+            <button type="button" class="icon-btn cmd-page-btn" id="cmd-page-prev" title="Anterior" disabled>
+              <span data-icon="chevronLeft" data-icon-size="16"></span>
+            </button>
+            <div id="cmd-page-numbers" class="cmd-page-numbers"></div>
+            <button type="button" class="icon-btn cmd-page-btn" id="cmd-page-next" title="Próximo" disabled>
+              <span data-icon="chevronRight" data-icon-size="16"></span>
+            </button>
+          </div>
+          <div class="cmd-page-size">
+            <label for="cmd-page-size">Exibir:</label>
+            <select id="cmd-page-size" class="input cmd-filter-select">
+              <option value="8" selected>8 por página</option>
+              <option value="12">12 por página</option>
+              <option value="16">16 por página</option>
+              <option value="24">24 por página</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACESSOS -->
+      <section id="page-acessos" class="page acc-page">
+        <div class="acc-header">
+          <div class="acc-header-info">
+            <h2><span class="acc-header-icon" data-icon="shield" data-icon-size="22"></span> Acessos e Senhas</h2>
+            <p class="acc-subtitle">Gerencie credenciais e acessos internos de forma segura.</p>
+          </div>
+          <div class="acc-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-sheets-acessos" title="Exportar para Google Sheets">
+              <span data-icon="fileText" data-icon-size="14"></span> Exportar Sheets
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-cadastrar-acesso">
+              <span data-icon="plus" data-icon-size="14"></span> Cadastrar Acesso
+            </button>
+          </div>
+        </div>
+
+        <div class="acc-toolbar">
+          <div class="acc-search-wrap">
+            <span class="acc-search-icon" data-icon="search" data-icon-size="16"></span>
+            <input type="search" id="filter-acessos" class="input acc-search-input" placeholder="Buscar acesso, sistema ou usuário..." autocomplete="off">
+          </div>
+          <select id="filter-acesso-tipo" class="input acc-filter-select">
+            <option value="">Todos os tipos</option>
+            <option value="aws">AWS</option>
+            <option value="github">GitHub</option>
+            <option value="vpn">VPN</option>
+            <option value="painel">Painel</option>
+            <option value="esaas">eSaaS</option>
+            <option value="outros">Outros</option>
+          </select>
+          <select id="filter-acesso-ambiente" class="input acc-filter-select">
+            <option value="">Todos os ambientes</option>
+            <option value="producao">Produção</option>
+            <option value="homologacao">Homologação</option>
+            <option value="interno">Interno</option>
+          </select>
+          <select id="filter-acesso-ordenar" class="input acc-filter-select">
+            <option value="recent">Ordenar por: Mais recentes</option>
+            <option value="oldest">Mais antigos</option>
+            <option value="az">A → Z</option>
+            <option value="za">Z → A</option>
+          </select>
+        </div>
+
+        <div id="acc-category-pills" class="acc-category-pills"></div>
+
+        <div id="accesses-list" class="accesses-grid"></div>
+        <p id="accesses-empty" class="acc-empty hidden">Nenhum acesso encontrado.</p>
+
+        <div class="acc-pagination" id="acc-pagination">
+          <span class="acc-pagination-info" id="acc-pagination-info">Mostrando 0 de 0 acessos</span>
+          <div class="acc-pagination-controls">
+            <button type="button" class="icon-btn acc-page-btn" id="acc-page-prev" title="Anterior" disabled>
+              <span data-icon="chevronLeft" data-icon-size="16"></span>
+            </button>
+            <div id="acc-page-numbers" class="acc-page-numbers"></div>
+            <button type="button" class="icon-btn acc-page-btn" id="acc-page-next" title="Próximo" disabled>
+              <span data-icon="chevronRight" data-icon-size="16"></span>
+            </button>
+          </div>
+          <div class="acc-page-size">
+            <label for="acc-page-size">Exibir:</label>
+            <select id="acc-page-size" class="input acc-filter-select">
+              <option value="8" selected>8 por página</option>
+              <option value="12">12 por página</option>
+              <option value="16">16 por página</option>
+              <option value="24">24 por página</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- AGENDAMENTOS -->
+      <section id="page-agendamentos" class="page cal-page">
+        <div class="cal-page-header">
+          <div class="cal-page-title">
+            <h2><span class="cal-title-icon" data-icon="calendar" data-icon-size="22"></span> Agendamentos</h2>
+            <p class="cal-subtitle">Gerencie rotinas, publicações, reuniões e tarefas programadas.</p>
+          </div>
+          <div class="cal-page-toolbar">
+            <div class="cal-nav-center">
+              <button type="button" class="cal-nav-btn" id="cal-prev" title="Anterior">
+                <span data-icon="chevronLeft" data-icon-size="18"></span>
+              </button>
+              <div class="cal-month-picker">
+                <select id="cal-month-select" class="cal-month-select" aria-label="Mês e ano"></select>
+              </div>
+              <button type="button" class="cal-nav-btn" id="cal-next" title="Próximo">
+                <span data-icon="chevronRight" data-icon-size="18"></span>
+              </button>
+            </div>
+            <div class="cal-view-tabs" role="tablist">
+              <button type="button" class="cal-view-tab" id="cal-view-today" data-view="today">Hoje</button>
+              <button type="button" class="cal-view-tab active" id="cal-view-month" data-view="month">Mês</button>
+              <button type="button" class="cal-view-tab" id="cal-view-week" data-view="week">Semana</button>
+              <button type="button" class="cal-view-tab" id="cal-view-day" data-view="day">Dia</button>
+            </div>
+            <div class="cal-page-actions">
+              <button type="button" class="btn btn-secondary btn-sm-cal cal-action-btn" id="cal-export-ics" title="Exportar .ics">
+                <span data-icon="download" data-icon-size="14"></span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm-cal cal-action-btn" id="cal-sync-google" title="Sync Google">
+                <span data-icon="cloud" data-icon-size="14"></span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm-cal" id="btn-nova-rotina">
+                <span data-icon="plus" data-icon-size="14"></span> Nova rotina
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-layout">
+          <div class="cal-main">
+            <div id="cal-month-view">
+              <div class="cal-weekdays">
+                <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span>
+                <span>QUI</span><span>SEX</span><span>SÁB</span>
+              </div>
+              <div id="cal-grid" class="cal-grid"></div>
+            </div>
+            <div id="cal-week-view" class="hidden">
+              <div id="cal-week-grid" class="cal-week-grid"></div>
+            </div>
+            <div id="cal-day-view" class="hidden">
+              <div id="cal-day-panel" class="cal-day-panel"></div>
+            </div>
+            <div id="cal-tipo-legend" class="cal-tipo-legend"></div>
+          </div>
+
+          <aside class="cal-sidebar">
+            <div class="cal-hoje-block">
+              <h3 class="cal-hoje-title">Hoje</h3>
+              <p class="cal-hoje-date" id="cal-hoje-date"></p>
+              <div class="cal-hoje-summary" id="cal-hoje-summary"></div>
+              <div id="cal-hoje-list" class="cal-hoje-list"></div>
+              <p id="cal-hoje-empty" class="cal-sidebar-empty hidden">Nenhum agendamento hoje.</p>
+              <button type="button" class="cal-link-btn" id="cal-ver-agenda">Ver agenda completa →</button>
+            </div>
+            <div class="cal-upcoming-block">
+              <div class="cal-sidebar-header">
+                <h3>Próximos agendamentos</h3>
+                <button type="button" class="btn btn-secondary btn-xs" id="cal-ver-todos">Ver todos</button>
+              </div>
+              <div id="cal-upcoming" class="cal-upcoming-list"></div>
+              <p id="cal-upcoming-empty" class="cal-sidebar-empty hidden">Nenhum agendamento futuro.</p>
+              <button type="button" class="cal-link-btn" id="cal-ver-mais">Ver mais próximos →</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PASSO A PASSO -->
+      <section id="page-passoapasso" class="page">
+        <div class="page-header pap-page-header">
+          <div class="pap-header-info">
+            <h2>Passo a Passo</h2>
+            <p class="pap-subtitle">Tutoriais em vídeo e guias interativos para o time</p>
+          </div>
+          <div class="pap-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-novo-tutorial">+ Novo Tutorial</button>
+            <button type="button" class="btn btn-primary hidden" id="btn-novo-passo">+ Novo Passo a Passo</button>
+          </div>
+        </div>
+
+        <div class="pap-stats" id="pap-stats">
+          <div class="pap-stat">
+            <span class="pap-stat-value" id="pap-stat-tutorials">0</span>
+            <span class="pap-stat-label">Tutoriais</span>
+          </div>
+          <div class="pap-stat">
+            <span class="pap-stat-value pap-stat-accent" id="pap-stat-passos">0</span>
+            <span class="pap-stat-label">Guias</span>
+          </div>
+          <div class="pap-stat">
+            <span class="pap-stat-value" id="pap-stat-categorias">0</span>
+            <span class="pap-stat-label">Categorias</span>
+          </div>
+          <div class="pap-stat">
+            <span class="pap-stat-value pap-stat-green" id="pap-stat-etapas">0</span>
+            <span class="pap-stat-label">Etapas totais</span>
+          </div>
+        </div>
+
+        <div class="pap-tabs">
+          <button type="button" class="pap-tab active" data-tab="tutorial">
+            Tutorial <span class="pap-tab-badge" id="pap-badge-tutorial">0</span>
+          </button>
+          <button type="button" class="pap-tab" data-tab="passos">
+            Passo a Passo <span class="pap-tab-badge" id="pap-badge-passos">0</span>
+          </button>
+        </div>
+
+        <div id="tab-tutorial" class="pap-tab-panel active">
+          <div class="pap-toolbar filters">
+            <input type="search" id="filter-tutorial-busca" class="input pap-search" placeholder="Buscar tutorial...">
+            <select id="filter-tutorial-categoria" class="input">
+              <option value="">Todas as categorias</option>
+            </select>
+            <button type="button" class="btn btn-secondary" id="btn-guia-categoria-tutorial">+ Nova Categoria</button>
+          </div>
+          <div id="tutorials-grid" class="tutorials-grid"></div>
+          <div id="tutorials-empty" class="pap-empty hidden">
+            <div class="pap-empty-icon"><span data-icon="play" data-icon-size="36"></span></div>
+            <p class="pap-empty-title">Nenhum tutorial encontrado</p>
+            <p class="pap-empty-text">Grave ou envie vídeos para documentar processos visuais.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-empty-novo-tutorial">+ Novo Tutorial</button>
+          </div>
+        </div>
+
+        <div id="tab-passos" class="pap-tab-panel">
+          <div class="pap-toolbar filters">
+            <input type="search" id="filter-passos-busca" class="input pap-search" placeholder="Buscar guia...">
+            <select id="filter-passos-categoria" class="input">
+              <option value="">Todas as categorias</option>
+            </select>
+            <button type="button" class="btn btn-secondary" id="btn-guia-categoria-passos">+ Nova Categoria</button>
+          </div>
+          <div id="passos-grid" class="passos-grid"></div>
+          <div id="passos-empty" class="pap-empty hidden">
+            <div class="pap-empty-icon"><span data-icon="route" data-icon-size="36"></span></div>
+            <p class="pap-empty-title">Nenhum guia encontrado</p>
+            <p class="pap-empty-text">Crie fluxos passo a passo com textos, código, links e imagens.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-empty-novo-passo">+ Novo Passo a Passo</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MINHAS TAREFAS -->
+      <section id="page-tarefas" class="page tarefas-page">
+        <div class="tarefas-top">
+          <div class="page-header tarefas-header">
+            <div class="tarefas-header-info">
+              <h2>Minhas Tarefas</h2>
+              <p class="tarefas-summary" id="tarefas-summary">0 tarefas · 0 concluídas</p>
+            </div>
+            <div class="tarefas-header-actions">
+              <div class="tarefas-more-menu">
+                <button type="button" class="icon-btn" id="btn-tarefas-more" title="Mais opções" aria-label="Mais opções">
+                  <span data-icon="more" data-icon-size="18"></span>
+                </button>
+                <div class="tarefas-more-dropdown hidden" id="tarefas-more-dropdown">
+                  <button type="button" id="btn-export-sheets-tarefas">Exportar Sheets</button>
+                  <button type="button" id="btn-tasks-sync-google">Sync Google</button>
+                  <button type="button" id="btn-tarefa-tipo">+ Tipo</button>
+                  <button type="button" id="btn-reuniao-daily">Daily / Reunião</button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-nova-tarefa">+ Nova Tarefa</button>
+            </div>
+          </div>
+
+          <div class="tarefas-toolbar">
+            <div class="tarefas-search">
+              <span class="tarefas-search-icon" data-icon="search" data-icon-size="16"></span>
+              <input type="search" id="tarefas-search" class="input tarefas-search-input" placeholder="Buscar tarefas..." autocomplete="off">
+            </div>
+            <div class="tarefas-stats" id="tarefas-stats">
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value" id="stat-a-fazer">0</span>
+                <span class="tarefas-stat-label">A Fazer</span>
+              </div>
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value tarefas-stat-blue" id="stat-em-andamento">0</span>
+                <span class="tarefas-stat-label">Em Andamento</span>
+              </div>
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value tarefas-stat-green" id="stat-concluidas">0</span>
+                <span class="tarefas-stat-label">Concluídas</span>
+              </div>
+            </div>
+            <div class="tarefas-view-toggle">
+              <button type="button" class="tarefas-view-btn active" data-view="kanban" title="Kanban">
+                <span data-icon="grid" data-icon-size="14"></span> Kanban
+              </button>
+              <button type="button" class="tarefas-view-btn" data-view="lista" title="Lista">
+                <span data-icon="list" data-icon-size="14"></span> Lista
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarefas-body">
+          <div id="tarefas-view-kanban" class="tarefas-kanban">
+            <div class="kanban-column" data-status="a_fazer">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-gray"></span>
+                <h3>A Fazer</h3>
+                <span class="kanban-count" id="kanban-count-a_fazer">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="a_fazer" title="Nova tarefa">+</button>
+              </div>
+              <div class="kanban-cards" id="kanban-col-a_fazer" data-status="a_fazer"></div>
+            </div>
+            <div class="kanban-column" data-status="em_andamento">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-blue"></span>
+                <h3>Em Andamento</h3>
+                <span class="kanban-count" id="kanban-count-em_andamento">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="em_andamento" title="Nova tarefa">+</button>
+              </div>
+              <div class="kanban-cards" id="kanban-col-em_andamento" data-status="em_andamento"></div>
+            </div>
+            <div class="kanban-column" data-status="concluido">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-green"></span>
+                <h3>Concluído</h3>
+                <span class="kanban-count" id="kanban-count-concluido">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="concluido" title="Nova tarefa">+</button>
+              </div>
+              <div class="kanban-cards" id="kanban-col-concluido" data-status="concluido"></div>
+            </div>
+          </div>
+
+          <div id="tarefas-view-lista" class="tarefas-lista-view hidden">
+            <div id="tarefas-list-all" class="tarefas-list"></div>
+            <p id="tarefas-empty-lista" class="tarefas-empty hidden">
+              <span data-icon="tasks" data-icon-size="40"></span>
+              Nenhuma tarefa encontrada.
+            </p>
+          </div>
+
+          <p id="tarefas-empty-board" class="tarefas-empty hidden">
+            <span data-icon="tasks" data-icon-size="40"></span>
+            Nenhuma tarefa ainda. Clique em <strong>+ Nova Tarefa</strong> para começar!
+          </p>
+        </div>
+
+        <!-- Modal Reunião / Daily -->
+        <div id="modal-reuniao" class="modal hidden">
+          <div class="modal-overlay"></div>
+          <div class="modal-content modal-content-wide">
+            <div class="modal-header">
+              <h3>Daily / Reunião</h3>
+              <div class="modal-header-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copiar-reuniao">Copiar resumo</button>
+                <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+              </div>
+            </div>
+            <p class="reuniao-subtitle" id="reuniao-date-label"></p>
+            <div id="tarefas-reuniao-content" class="reuniao-content"></div>
+            <p id="tarefas-empty-reuniao" class="tarefas-empty hidden">
+              Nenhuma tarefa concluída ontem para a daily.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLE CUSTOMIZAÇÕES -->
+      <section id="page-customizacoes" class="page cust-page tarefas-page">
+        <div class="tarefas-top">
+          <div class="page-header tarefas-header">
+            <div class="tarefas-header-info">
+              <h2>Controle de Customizações</h2>
+              <p class="tarefas-summary" id="cust-summary">0 customizações · 0 validadas</p>
+            </div>
+            <div class="tarefas-header-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-nova-customizacao">+ Nova Customização</button>
+            </div>
+          </div>
+
+          <div class="tarefas-toolbar">
+            <div class="tarefas-search">
+              <span class="tarefas-search-icon" data-icon="search" data-icon-size="16"></span>
+              <input type="search" id="cust-search" class="input tarefas-search-input" placeholder="Buscar customizações..." autocomplete="off">
+            </div>
+            <div class="tarefas-stats cust-stats" id="cust-stats">
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value" id="cust-stat-a-fazer">0</span>
+                <span class="tarefas-stat-label">A Fazer</span>
+              </div>
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value tarefas-stat-blue" id="cust-stat-fazendo">0</span>
+                <span class="tarefas-stat-label">Fazendo</span>
+              </div>
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value tarefas-stat-orange" id="cust-stat-testando">0</span>
+                <span class="tarefas-stat-label">Testando</span>
+              </div>
+              <div class="tarefas-stat">
+                <span class="tarefas-stat-value tarefas-stat-green" id="cust-stat-validada">0</span>
+                <span class="tarefas-stat-label">Validada</span>
+              </div>
+            </div>
+            <div class="tarefas-view-toggle">
+              <button type="button" class="tarefas-view-btn cust-view-btn active" data-view="kanban" title="Kanban">
+                <span data-icon="grid" data-icon-size="14"></span> Kanban
+              </button>
+              <button type="button" class="tarefas-view-btn cust-view-btn" data-view="lista" title="Lista">
+                <span data-icon="list" data-icon-size="14"></span> Lista
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarefas-body">
+          <div id="cust-view-kanban" class="tarefas-kanban cust-kanban">
+            <div class="kanban-column" data-status="a_fazer">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-gray"></span>
+                <h3>A Fazer</h3>
+                <span class="kanban-count" id="cust-count-a_fazer">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="a_fazer" title="Nova customização">+</button>
+              </div>
+              <div class="kanban-cards" id="cust-col-a_fazer" data-status="a_fazer"></div>
+            </div>
+            <div class="kanban-column" data-status="fazendo">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-blue"></span>
+                <h3>Fazendo</h3>
+                <span class="kanban-count" id="cust-count-fazendo">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="fazendo" title="Nova customização">+</button>
+              </div>
+              <div class="kanban-cards" id="cust-col-fazendo" data-status="fazendo"></div>
+            </div>
+            <div class="kanban-column" data-status="testando">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-orange"></span>
+                <h3>Testando</h3>
+                <span class="kanban-count" id="cust-count-testando">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="testando" title="Nova customização">+</button>
+              </div>
+              <div class="kanban-cards" id="cust-col-testando" data-status="testando"></div>
+            </div>
+            <div class="kanban-column" data-status="validada">
+              <div class="kanban-column-header">
+                <span class="kanban-dot kanban-dot-green"></span>
+                <h3>Validada</h3>
+                <span class="kanban-count" id="cust-count-validada">0</span>
+                <button type="button" class="kanban-add-btn" data-add-status="validada" title="Nova customização">+</button>
+              </div>
+              <div class="kanban-cards" id="cust-col-validada" data-status="validada"></div>
+            </div>
+          </div>
+
+          <div id="cust-view-lista" class="tarefas-lista-view hidden">
+            <div id="cust-list-all" class="tarefas-list"></div>
+            <p id="cust-empty-lista" class="tarefas-empty hidden">
+              <span data-icon="fileText" data-icon-size="40"></span>
+              Nenhuma customização encontrada.
+            </p>
+          </div>
+
+          <p id="cust-empty-board" class="tarefas-empty hidden">
+            <span data-icon="fileText" data-icon-size="40"></span>
+            Nenhuma customização ainda. Clique em <strong>+ Nova Customização</strong> para começar!
+          </p>
+        </div>
+      </section>
+
+      <!-- DIAGRAMAS / FLUXOGRAMAS -->
+      <section id="page-diagramas" class="page">
+        <div id="diagramas-gallery">
+          <div class="page-header dg-page-header">
+            <div class="dg-header-info">
+              <h2>Diagramas & Fluxogramas</h2>
+              <p class="dg-subtitle">Crie fluxos interativos, mapas de processo e diagramas visuais</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-novo-diagrama">+ Novo Diagrama</button>
+          </div>
+
+          <div class="dg-stats">
+            <div class="dg-stat">
+              <span class="dg-stat-value" id="dg-stat-total">0</span>
+              <span class="dg-stat-label">Diagramas</span>
+            </div>
+            <div class="dg-stat">
+              <span class="dg-stat-value" id="dg-stat-categorias">0</span>
+              <span class="dg-stat-label">Categorias</span>
+            </div>
+          </div>
+
+          <div class="dg-toolbar filters">
+            <input type="search" id="filter-diagrama-busca" class="input dg-search" placeholder="Buscar diagrama...">
+            <select id="filter-diagrama-categoria" class="input">
+              <option value="">Todas as categorias</option>
+            </select>
+          </div>
+
+          <div id="diagramas-grid" class="dg-grid"></div>
+          <div id="diagramas-empty" class="dg-empty hidden">
+            <div class="dg-empty-icon"><span data-icon="flowchart" data-icon-size="36"></span></div>
+            <p class="pap-empty-title">Nenhum diagrama encontrado</p>
+            <p class="pap-empty-text">Arraste formas, conecte elementos e exporte em PDF.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-dg-empty-new">+ Criar diagrama</button>
+          </div>
+        </div>
+
+        <div id="diagramas-editor" class="hidden">
+          <div class="dg-editor-topbar">
+            <div class="dg-editor-topbar-left">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-back">← Voltar</button>
+              <div class="dg-editor-meta">
+                <input type="text" id="dg-editor-title" class="input dg-editor-title-input" placeholder="Título do diagrama">
+                <input type="text" id="dg-editor-desc" class="input dg-editor-desc-input" placeholder="Descrição (opcional)">
+                <input type="text" id="dg-editor-categoria" class="input dg-editor-cat-input" placeholder="Categoria">
+              </div>
+              <span id="dg-dirty-badge" class="dg-dirty-badge hidden">● Não salvo</span>
+            </div>
+            <div class="dg-editor-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-export-json" title="Exportar JSON">JSON</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-import-json" title="Importar JSON">Importar</button>
+              <input type="file" id="dg-import-file" accept="application/json,.json" hidden>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-export-png">PNG</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-print">Imprimir</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dg-export-pdf">Exportar PDF</button>
+              <button type="button" class="btn btn-whatsapp btn-sm" id="btn-dg-whatsapp" title="Enviar imagem no WhatsApp">
+                <span>WhatsApp</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dg-save">Salvar</button>
+            </div>
+          </div>
+
+          <div class="dg-editor-body">
+            <aside class="dg-palette">
+              <h4>Formas</h4>
+              <div id="dg-shape-palette" class="dg-shape-palette"></div>
+              <p class="dg-palette-hint">Arraste ou clique para adicionar. <strong>Clique</strong> na caixa para editar. Arraste pelas portas para conectar. Use o minimapa para navegar.</p>
+            </aside>
+
+            <div class="dg-canvas-panel">
+              <div class="dg-canvas-toolbar">
+                <button type="button" class="dg-tool-btn active" data-tool="select" title="Selecionar (V)">↖ Selecionar</button>
+                <button type="button" class="dg-tool-btn" data-tool="connect" title="Conectar nós">⟷ Conectar</button>
+                <button type="button" class="dg-tool-btn" data-tool="pan" title="Mover canvas">✋ Mover</button>
+                <span class="dg-toolbar-sep"></span>
+                <button type="button" class="btn-icon" id="btn-dg-undo" title="Desfazer (Ctrl+Z)">↶</button>
+                <button type="button" class="btn-icon" id="btn-dg-redo" title="Refazer (Ctrl+Y)">↷</button>
+                <span class="dg-toolbar-sep"></span>
+                <button type="button" class="btn-icon" id="btn-dg-zoom-out" title="Zoom out">−</button>
+                <button type="button" class="btn-icon" id="btn-dg-zoom-reset" title="Zoom 100%">100%</button>
+                <button type="button" class="btn-icon" id="btn-dg-zoom-in" title="Zoom in">+</button>
+                <button type="button" class="btn-icon" id="btn-dg-fit" title="Ajustar à tela">⊡</button>
+                <button type="button" class="dg-tool-btn" id="btn-dg-grid" title="Grade e snap"># Grade</button>
+              </div>
+              <div id="dg-canvas-host"></div>
+            </div>
+
+            <aside class="dg-properties-panel">
+              <h4>Propriedades</h4>
+              <div id="dg-properties">
+                <p class="dg-prop-empty">Selecione um elemento para editar propriedades</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEU FINANCEIRO -->
+      <section id="page-contas" class="page contas-page">
+        <div class="page-header">
+          <div>
+            <h2>Meu Financeiro</h2>
+            <p class="tarefas-date-label">Controle parcelas, pagamentos e previsão financeira</p>
+          </div>
+          <div class="contas-header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-contas-config" title="Configurações financeiras">
+              <span data-icon="settings" data-icon-size="18"></span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-nova-conta">+ Nova Conta</button>
+          </div>
+        </div>
+
+        <div class="contas-tabs">
+          <button type="button" class="contas-tab active" data-contas-tab="cards">Cards</button>
+          <button type="button" class="contas-tab" data-contas-tab="dashboard">Dashboard</button>
+        </div>
+
+        <div class="contas-stats">
+          <div class="contas-stat">
+            <span class="contas-stat-value contas-stat-amber" id="contas-stat-restante">R$ 0</span>
+            <span class="contas-stat-label">Total a quitar</span>
+          </div>
+          <div class="contas-stat">
+            <span class="contas-stat-value" id="contas-stat-pendente">R$ 0</span>
+            <span class="contas-stat-label">Pendente este mês</span>
+          </div>
+          <div class="contas-stat">
+            <span class="contas-stat-value" id="contas-stat-sobra">R$ 0</span>
+            <span class="contas-stat-label">Sobra estimada</span>
+          </div>
+          <div class="contas-stat">
+            <span class="contas-stat-value" id="contas-stat-count">0</span>
+            <span class="contas-stat-label">Contas ativas</span>
+          </div>
+        </div>
+
+        <div id="contas-view-cards">
+          <div id="contas-grid" class="contas-grid"></div>
+          <div id="contas-empty" class="contas-empty hidden">
+            <div class="contas-empty-icon"><span data-icon="wallet" data-icon-size="40"></span></div>
+            <p>Nenhuma conta cadastrada.</p>
+            <p>Clique em <strong>+ Nova Conta</strong> para começar.</p>
+          </div>
+        </div>
+
+        <div id="contas-view-dashboard" class="hidden">
+          <div class="cdash-grid">
+            <div class="cdash-panel cdash-panel-wide cdash-mes-panel">
+              <div class="cdash-mes-header">
+                <h4 class="cdash-title">Visão do mês</h4>
+                <select id="cdash-mes-select" class="input input-sm cdash-mes-select" aria-label="Selecionar mês"></select>
+              </div>
+              <div id="cdash-mes-resumo" class="cdash-mes-resumo"></div>
+              <div id="cdash-mes-dica" class="cdash-mes-dica hidden"></div>
+              <div id="cdash-mes-list" class="cdash-mes-list"></div>
+            </div>
+            <div class="cdash-panel">
+              <h4 class="cdash-title">Gasto mensal por conta</h4>
+              <div id="cdash-gasto" class="cdash-bars"></div>
+            </div>
+            <div class="cdash-panel">
+              <h4 class="cdash-title">Quanto falta quitar</h4>
+              <div id="cdash-saldo" class="cdash-bars"></div>
+            </div>
+            <div class="cdash-panel">
+              <h4 class="cdash-title">Previsão de quitação</h4>
+              <div id="cdash-previsao" class="cdash-list"></div>
+            </div>
+            <div class="cdash-panel cdash-panel-wide">
+              <h4 class="cdash-title">Sobra do salário <span>12 meses</span></h4>
+              <div id="cdash-sobra" class="cdash-sobra-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTROLE PUBLICAÇÕES -->
+      <section id="page-publicacoes" class="page pub-page">
+        <div class="page-header">
+          <div>
+            <h2>Controle Publicações</h2>
+            <p class="tarefas-date-label">Histórico de publicações de APIs e tarefas vinculadas</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-publicar">
+            <span class="btn-icon-left" data-icon="upload" data-icon-size="16"></span>
+            Publicar
+          </button>
+        </div>
+
+        <div id="pub-table-wrap" class="pub-table-wrap"></div>
+        <div class="pub-pagination hidden" id="pub-pagination">
+          <span class="pub-pagination-info" id="pub-pagination-info">Mostrando 0 de 0 publicações</span>
+          <div class="pub-pagination-controls">
+            <button type="button" class="icon-btn pub-page-btn" id="pub-page-prev" title="Anterior" disabled>
+              <span data-icon="chevronLeft" data-icon-size="16"></span>
+            </button>
+            <div id="pub-page-numbers" class="pub-page-numbers"></div>
+            <button type="button" class="icon-btn pub-page-btn" id="pub-page-next" title="Próximo" disabled>
+              <span data-icon="chevronRight" data-icon-size="16"></span>
+            </button>
+          </div>
+        </div>
+        <div id="pub-empty" class="pub-empty hidden">
+          <div class="pub-empty-icon"><span data-icon="upload" data-icon-size="40"></span></div>
+          <p>Nenhuma publicação registrada.</p>
+          <p>Clique em <strong>Publicar</strong> para registrar a primeira.</p>
+        </div>
+
+        <section id="pub-analytics" class="pub-analytics hidden" aria-label="Análise de publicações">
+          <div class="pub-analytics-header">
+            <div>
+              <h3 class="pub-analytics-title">Análise de publicações</h3>
+              <p class="pub-analytics-subtitle" id="pub-analytics-period-label">Últimos 7 dias</p>
+            </div>
+            <div class="pub-period-filters" role="group" aria-label="Filtrar por período">
+              <button type="button" class="pub-period-btn active" data-period="7">Semana</button>
+              <button type="button" class="pub-period-btn" data-period="15">15 dias</button>
+              <button type="button" class="pub-period-btn" data-period="30">Mês</button>
+            </div>
+          </div>
+
+          <div class="pub-analytics-kpis">
+            <div class="pub-kpi pub-kpi-total">
+              <span class="pub-kpi-val" id="pub-kpi-publicacoes">0</span>
+              <span class="pub-kpi-lbl">Publicações</span>
+            </div>
+            <div class="pub-kpi pub-kpi-apis">
+              <span class="pub-kpi-val" id="pub-kpi-apis">0</span>
+              <span class="pub-kpi-lbl">APIs publicadas</span>
+            </div>
+            <div class="pub-kpi pub-kpi-tarefas">
+              <span class="pub-kpi-val" id="pub-kpi-tarefas">0</span>
+              <span class="pub-kpi-lbl">Tarefas vinculadas</span>
+            </div>
+            <div class="pub-kpi pub-kpi-publishers">
+              <span class="pub-kpi-val" id="pub-kpi-publishers">0</span>
+              <span class="pub-kpi-lbl">Publicadores</span>
+            </div>
+          </div>
+
+          <div class="pub-charts-grid">
+            <div class="pub-chart-panel">
+              <h4 class="pub-chart-title">Publicações no período</h4>
+              <div class="pub-chart-body">
+                <canvas id="pub-chart-timeline"></canvas>
+              </div>
+            </div>
+            <div class="pub-chart-panel">
+              <h4 class="pub-chart-title">APIs mais publicadas</h4>
+              <div class="pub-chart-body">
+                <canvas id="pub-chart-apis"></canvas>
+              </div>
+            </div>
+            <div class="pub-chart-panel">
+              <h4 class="pub-chart-title">Por publicador</h4>
+              <div class="pub-chart-body pub-chart-body-donut">
+                <div class="pub-donut-wrap">
+                  <canvas id="pub-chart-publishers"></canvas>
+                  <div class="pub-donut-center">
+                    <span class="pub-donut-total" id="pub-donut-total">0</span>
+                    <span class="pub-donut-label">publ.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pub-chart-panel pub-chart-panel-wide">
+              <h4 class="pub-chart-title">Versões publicadas</h4>
+              <div class="pub-chart-body">
+                <canvas id="pub-chart-versions"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CONFIGURAÇÕES -->
+      <section id="page-configuracoes" class="page">
+        <div class="page-header settings-header">
+          <h2>Configurações</h2>
+        </div>
+
+        <div class="settings-tabs" role="tablist">
+          <button type="button" class="settings-tab active" data-tab="backup" id="settings-tab-backup">Backup</button>
+          <button type="button" class="settings-tab" data-tab="agendamento" id="settings-tab-agendamento">Agendamento</button>
+          <button type="button" class="settings-tab" data-tab="conectar" id="settings-tab-conectar">Conectar</button>
+        </div>
+
+        <div id="settings-panel-backup" class="settings-panel active">
+          <div class="settings-panel-toolbar backup-toolbar">
+            <button type="button" class="btn btn-primary" id="btn-backup-now">
+              <span class="btn-icon-left" data-icon="save" data-icon-size="16"></span> Criar backup agora
+            </button>
+            <label class="settings-check backup-uploads-check">
+              <input type="checkbox" id="backup-include-uploads" checked>
+              Incluir pasta <code>uploads/</code> no backup (ZIP)
+            </label>
+          </div>
+          <p class="settings-hint backup-uploads-hint" id="backup-uploads-size">Carregando tamanho de uploads/…</p>
+          <p class="settings-hint backup-progress-hint hidden" id="backup-progress-hint">Criando backup… compactando uploads e enviando ao Drive. Isso pode levar alguns minutos.</p>
+
+          <div class="backup-overview">
+            <div class="backup-stat-card">
+              <div class="backup-stat-icon-wrap">
+                <span data-icon="package" data-icon-size="22"></span>
+              </div>
+              <div class="backup-stat-info">
+                <span class="backup-stat-value" id="backup-count">—</span>
+                <span class="backup-stat-label">Backups locais</span>
+              </div>
+            </div>
+            <div class="backup-stat-card">
+              <div class="backup-stat-icon-wrap">
+                <span data-icon="clock" data-icon-size="22"></span>
+              </div>
+              <div class="backup-stat-info">
+                <span class="backup-stat-value">02:00</span>
+                <span class="backup-stat-label">Backup automático diário</span>
+              </div>
+            </div>
+            <div class="backup-stat-card">
+              <div class="backup-stat-icon-wrap">
+                <span data-icon="archive" data-icon-size="22"></span>
+              </div>
+              <div class="backup-stat-info">
+                <span class="backup-stat-value">3</span>
+                <span class="backup-stat-label">Últimos mantidos (local e Drive)</span>
+              </div>
+            </div>
+            <div class="backup-stat-card" id="backup-drive-stat">
+              <div class="backup-stat-icon-wrap backup-stat-icon-drive">
+                <span data-icon="cloud" data-icon-size="22"></span>
+              </div>
+              <div class="backup-stat-info">
+                <span class="backup-stat-value" id="backup-drive-status">—</span>
+                <span class="backup-stat-label">Google Drive</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="backup-panels">
+            <div class="backup-guide">
+              <h3>Como restaurar após formatar o PC</h3>
+              <ol class="backup-steps">
+                <li>Instale o <strong>Node.js</strong> e o <strong>MongoDB</strong></li>
+                <li>Copie a pasta do projeto incluindo <code>backups/</code> e <code>uploads/</code></li>
+                <li>O backup salva <strong>todos os dados do banco</strong> (comandos, acessos, agenda, tarefas, diagramas, contas, publicações…), <strong>configurações</strong> e ZIP de <code>uploads/</code></li>
+                <li>Com o Drive conectado, JSON e ZIP sobem para a nuvem automaticamente</li>
+                <li>Execute <code>npm install</code> e <code>npm start</code></li>
+                <li>Na aba <strong>Backup</strong>, clique em <strong>Restaurar</strong></li>
+              </ol>
+              <p class="backup-folder-info">Arquivos locais: <code id="backup-folder-path">backups/</code></p>
+            </div>
+
+            <div class="backup-history">
+              <div class="backup-history-header">
+                <h3>Histórico local</h3>
+                <span class="backup-history-count" id="backup-history-label"></span>
+              </div>
+              <div id="backups-list" class="backups-list"></div>
+              <p id="backups-empty" class="empty-msg hidden">Nenhum backup encontrado. Clique em "Criar backup agora" para gerar o primeiro.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="settings-panel-agendamento" class="settings-panel hidden">
+          <div class="settings-card settings-card-agenda-alerts">
+            <div class="settings-google-header">
+              <h3>Alertas no aplicativo</h3>
+              <p class="settings-card-desc">Banner vermelho, som e notificação do navegador</p>
+            </div>
+            <div class="settings-minute-grid" id="agenda-alertas-app">
+              <label class="settings-minute-chip"><input type="checkbox" value="120" data-alert-app> 2 horas antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="60" data-alert-app> 1 hora antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="30" data-alert-app> 30 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="15" data-alert-app> 15 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="10" data-alert-app> 10 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="5" data-alert-app> 5 minutos antes</label>
+            </div>
+            <p class="settings-hint">Selecione um ou mais momentos. Cada evento alerta no máximo uma vez por horário escolhido.</p>
+          </div>
+
+          <div class="settings-card settings-card-agenda-alerts">
+            <div class="settings-google-header">
+              <h3>Lembretes por e-mail</h3>
+              <p class="settings-card-desc">Requer conta Google conectada com escopo Gmail (aba Conectar)</p>
+            </div>
+            <label class="settings-check settings-check-block">
+              <input type="checkbox" id="agenda-email-enabled" checked>
+              Enviar lembretes de agenda por e-mail
+            </label>
+            <p class="settings-hint" id="agenda-email-status"></p>
+            <div class="settings-minute-grid" id="agenda-alertas-email">
+              <label class="settings-minute-chip"><input type="checkbox" value="120" data-alert-email> 2 horas antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="60" data-alert-email> 1 hora antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="30" data-alert-email> 30 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="15" data-alert-email> 15 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="10" data-alert-email> 10 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="5" data-alert-email> 5 minutos antes</label>
+            </div>
+            <p class="settings-hint">Exemplo: marque <strong>1 hora antes</strong> e <strong>15 minutos antes</strong> para receber dois e-mails por evento.</p>
+          </div>
+
+          <div class="settings-card settings-card-agenda-alerts">
+            <div class="settings-google-header">
+              <h3>Lembretes por WhatsApp</h3>
+              <p class="settings-card-desc">Configure número e API key na aba Conectar</p>
+            </div>
+            <label class="settings-check settings-check-block">
+              <input type="checkbox" id="agenda-whatsapp-enabled" checked>
+              Enviar lembretes de agenda por WhatsApp
+            </label>
+            <p class="settings-hint" id="agenda-whatsapp-status"></p>
+            <div class="settings-minute-grid" id="agenda-alertas-whatsapp">
+              <label class="settings-minute-chip"><input type="checkbox" value="120" data-alert-whatsapp> 2 horas antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="60" data-alert-whatsapp> 1 hora antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="30" data-alert-whatsapp> 30 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="15" data-alert-whatsapp> 15 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="10" data-alert-whatsapp> 10 minutos antes</label>
+              <label class="settings-minute-chip"><input type="checkbox" value="5" data-alert-whatsapp> 5 minutos antes</label>
+            </div>
+            <p class="settings-hint">Um aviso por horário marcado, por evento. O WhatsApp compensa o atraso do CallMeBot automaticamente.</p>
+          </div>
+        </div>
+
+        <div id="settings-panel-conectar" class="settings-panel hidden">
+          <div class="settings-connect-grid">
+            <div class="settings-card settings-card-google">
+              <div class="settings-google-header">
+                <h3>Conta Google</h3>
+                <p class="settings-card-desc">Drive · Agenda · Tasks · Gmail · Sheets · Docs — clique nas tags para saber mais</p>
+              </div>
+
+              <div id="google-integration-chips" class="google-integration-chips"></div>
+
+              <div id="gdrive-status" class="gdrive-status gdrive-status-off">
+                <span class="gdrive-status-dot"></span>
+                <span id="gdrive-status-text">Não conectado</span>
+              </div>
+
+              <div class="settings-connect-actions">
+                <button type="button" class="btn btn-primary" id="btn-gdrive-connect">Conectar conta Google</button>
+                <button type="button" class="btn btn-secondary hidden" id="btn-gdrive-reconnect">Reconectar (novos escopos)</button>
+                <button type="button" class="btn btn-secondary hidden" id="btn-gdrive-disconnect">Desconectar</button>
+              </div>
+
+              <p class="settings-hint settings-hint-warn hidden" id="google-reconnect-hint">
+                Algumas integrações precisam de reconexão para funcionar. Clique em <strong>Reconectar</strong>.
+              </p>
+
+              <div class="settings-google-options">
+                <label class="settings-check">
+                  <input type="checkbox" id="gdrive-upload-on-backup" checked>
+                  Backup automático no Drive
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gcal-sync-enabled" checked>
+                  Sincronizar agenda
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gcal-sync-on-open" checked>
+                  Sync ao abrir Agendamentos
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gtasks-sync-enabled" checked>
+                  Sincronizar tarefas
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gtasks-sync-on-open" checked>
+                  Sync ao abrir Minhas Tarefas
+                </label>
+              </div>
+
+              <p class="settings-hint" id="gcal-last-sync"></p>
+              <p class="settings-hint" id="gtasks-last-sync"></p>
+
+              <div class="settings-connect-actions">
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-gcal-sync-now">Sincronizar agenda agora</button>
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-gtasks-sync-now">Sincronizar tarefas agora</button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-card-email">
+              <div class="settings-google-header">
+                <h3>Notificações por e-mail</h3>
+                <p class="settings-card-desc">Lembretes e resumos via Gmail da conta conectada</p>
+              </div>
+
+              <p class="settings-hint" id="gmail-recipient-hint"></p>
+
+              <div class="settings-google-options">
+                <label class="settings-check">
+                  <input type="checkbox" id="gmail-enabled" checked>
+                  Ativar notificações por e-mail
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gmail-notify-backup" checked>
+                  Aviso de backup (sucesso ou falha)
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="gmail-weekly-digest" checked>
+                  Resumo semanal
+                </label>
+              </div>
+
+              <div class="settings-email-schedule">
+                <label>
+                  Dia do resumo
+                  <select id="gmail-digest-day" class="input input-sm">
+                    <option value="0">Domingo</option>
+                    <option value="1">Segunda</option>
+                    <option value="2">Terça</option>
+                    <option value="3">Quarta</option>
+                    <option value="4">Quinta</option>
+                    <option value="5">Sexta</option>
+                    <option value="6">Sábado</option>
+                  </select>
+                </label>
+                <label>
+                  Hora
+                  <select id="gmail-digest-hour" class="input input-sm">
+                    <option value="6">06:00</option>
+                    <option value="7">07:00</option>
+                    <option value="8" selected>08:00</option>
+                    <option value="9">09:00</option>
+                    <option value="12">12:00</option>
+                    <option value="18">18:00</option>
+                    <option value="20">20:00</option>
+                  </select>
+                </label>
+              </div>
+
+              <p class="settings-hint" id="gmail-last-digest"></p>
+
+              <div class="settings-connect-actions">
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-gmail-test">Enviar e-mail de teste</button>
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-gmail-digest-now">Enviar resumo agora</button>
+              </div>
+            </div>
+
+            <div class="settings-card settings-card-whatsapp">
+              <div class="settings-google-header">
+                <h3>Notificações por WhatsApp</h3>
+                <p class="settings-card-desc">Via CallMeBot — gratuito para uso pessoal</p>
+              </div>
+
+              <details class="whatsapp-setup-details" id="whatsapp-setup-details">
+                <summary>Como configurar o CallMeBot (uma vez)</summary>
+              <div class="whatsapp-setup-guide">
+                <p class="settings-hint settings-hint-warn">Se o bot responder <em>“This Bot is full”</em>, use só o número <strong>+34 684 770 005</strong>.</p>
+                <ol class="backup-steps">
+                  <li>Salve <strong>+34 684 770 005</strong> na agenda (CallMeBot)</li>
+                  <li>Envie: <code>I allow callmebot to send me messages</code></li>
+                  <li>Copie a <strong>API key</strong> da resposta do bot</li>
+                  <li>Use o mesmo número da ativação (ex: <code>555596182769</code>)</li>
+                </ol>
+                <p class="settings-hint"><a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">Documentação oficial</a></p>
+              </div>
+              </details>
+
+              <div class="whatsapp-credentials">
+              <div>
+              <label>Número (com DDI)</label>
+              <input type="tel" id="whatsapp-phone" class="input" placeholder="555596182769" autocomplete="tel">
+              </div>
+              <div>
+              <label>API key</label>
+              <input type="password" id="whatsapp-apikey" class="input" placeholder="Cole a API key" autocomplete="off">
+              </div>
+              <div>
+              <label>TextMeBot API key <span class="settings-hint-inline">(imagens no WhatsApp)</span></label>
+              <input type="password" id="whatsapp-textmebot-key" class="input" placeholder="Opcional — para enviar imagens" autocomplete="off">
+              </div>
+              </div>
+
+              <p class="settings-hint" id="whatsapp-status-hint"></p>
+
+              <div class="settings-field-row">
+                <label for="whatsapp-delivery-delay">Atraso do CallMeBot (compensação)</label>
+                <select id="whatsapp-delivery-delay" class="input input-sm">
+                  <option value="0">Sem atraso (0 min)</option>
+                  <option value="3">~3 minutos</option>
+                  <option value="5">~5 minutos (padrão)</option>
+                  <option value="7">~7 minutos</option>
+                  <option value="10">~10 minutos</option>
+                </select>
+                <p class="settings-hint">Lembretes são enviados mais cedo para chegar no horário certo. Ex.: aviso de 5 min é disparado ~10 min antes do evento.</p>
+              </div>
+
+              <div class="settings-google-options">
+                <label class="settings-check">
+                  <input type="checkbox" id="whatsapp-enabled">
+                  Ativar notificações por WhatsApp
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="whatsapp-notify-backup" checked>
+                  Aviso de backup (sucesso ou falha)
+                </label>
+                <label class="settings-check">
+                  <input type="checkbox" id="whatsapp-weekly-digest" checked>
+                  Resumo semanal
+                </label>
+              </div>
+
+              <div class="settings-email-schedule">
+                <label>
+                  Dia do resumo
+                  <select id="whatsapp-digest-day" class="input input-sm">
+                    <option value="0">Domingo</option>
+                    <option value="1">Segunda</option>
+                    <option value="2">Terça</option>
+                    <option value="3">Quarta</option>
+                    <option value="4">Quinta</option>
+                    <option value="5">Sexta</option>
+                    <option value="6">Sábado</option>
+                  </select>
+                </label>
+                <label>
+                  Hora
+                  <select id="whatsapp-digest-hour" class="input input-sm">
+                    <option value="6">06:00</option>
+                    <option value="7">07:00</option>
+                    <option value="8" selected>08:00</option>
+                    <option value="9">09:00</option>
+                    <option value="12">12:00</option>
+                    <option value="18">18:00</option>
+                    <option value="20">20:00</option>
+                  </select>
+                </label>
+              </div>
+
+              <p class="settings-hint" id="whatsapp-last-digest"></p>
+
+              <div class="settings-connect-actions">
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-whatsapp-test">Enviar mensagem de teste</button>
+                <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-whatsapp-digest-now">Enviar resumo agora</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    </div>
+  </div>
+
+  <!-- Modal Categoria -->
+  <!-- Modal ajuda integração Google -->
+  <div id="modal-conta" class="modal hidden modal-conta-wide">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="conta-modal-title">Conta</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm hidden" id="btn-conta-encerrar" title="Encerrar conta recorrente">Encerrar</button>
+          <button type="button" class="icon-btn" id="btn-conta-delete" title="Excluir conta">
+            <span data-icon="trash" data-icon-size="18"></span>
+          </button>
+          <button type="button" class="icon-btn modal-close" title="Fechar">
+            <span>&times;</span>
+          </button>
+        </div>
+      </div>
+      <div class="conta-modal-summary">
+        <div class="conta-modal-summary-item"><span>Total</span><strong id="conta-modal-total">R$ 0</strong></div>
+        <div class="conta-modal-summary-item"><span>Pago</span><strong id="conta-modal-pago">R$ 0</strong></div>
+        <div class="conta-modal-summary-item"><span>Restante</span><strong id="conta-modal-restante">R$ 0</strong></div>
+        <div class="conta-modal-summary-item"><span>Mensal</span><strong id="conta-modal-mensal">R$ 0</strong></div>
+      </div>
+      <p class="conta-modal-hint">Edite valores, marque pagamentos, adicione ou remova parcelas. O total da conta é recalculado automaticamente.</p>
+      <div class="conta-pagamentos-toolbar">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-conta-add-parcela">+ Adicionar parcela</button>
+      </div>
+      <div class="conta-pagamentos-wrap">
+        <table class="conta-pagamentos-table">
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Valor</th>
+              <th>Pago</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="conta-pagamentos-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-nova-conta" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Nova Conta</h3>
+        <button type="button" class="icon-btn modal-close" title="Fechar"><span>&times;</span></button>
+      </div>
+      <form id="form-nova-conta">
+        <label>Nome da conta
+          <input type="text" id="nova-conta-nome" class="input" placeholder="Ex: quero-quero" required>
+        </label>
+        <label class="settings-check conta-recorrente-check">
+          <input type="checkbox" id="nova-conta-recorrente">
+          Conta recorrente <span class="conta-recorrente-hint">(mensalidade fixa até encerrar)</span>
+        </label>
+        <div class="contas-form-row">
+          <label id="nova-conta-total-wrap">Valor total da dívida
+            <input type="text" id="nova-conta-total" class="input input-money" data-money placeholder="R$ 0,00" required>
+          </label>
+          <label>Parcela mensal
+            <input type="text" id="nova-conta-mensal" class="input input-money" data-money placeholder="R$ 0,00">
+          </label>
+        </div>
+        <label>Cor do card
+          <input type="hidden" id="nova-conta-cor" value="#3b82f6">
+          <div class="conta-color-picker" id="nova-conta-cores"></div>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar conta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customizações - formulário -->
+  <div id="modal-customizacao-item" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-content-wide">
+      <div class="modal-header">
+        <h3 id="cust-form-modal-title">Nova customização</h3>
+        <button type="button" class="icon-btn modal-close" title="Fechar"><span>&times;</span></button>
+      </div>
+      <form id="form-customizacao-item">
+        <div class="cust-form-grid">
+          <label>Título
+            <input type="text" id="cust-form-titulo" class="input" required placeholder="Nome da customização">
+          </label>
+          <label>Status
+            <select id="cust-form-status" class="input">
+              <option value="a_fazer">A Fazer</option>
+              <option value="fazendo">Fazendo</option>
+              <option value="testando">Testando</option>
+              <option value="validada">Validada</option>
+            </select>
+          </label>
+          <label>Prioridade
+            <select id="cust-form-prioridade" class="input">
+              <option value="alta">Alta</option>
+              <option value="media" selected>Média</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </label>
+          <label>E-mail do parceiro
+            <input type="email" id="cust-form-email" class="input" placeholder="parceiro@empresa.com">
+          </label>
+          <label class="cust-form-full">Link da tarefa (eSaaS)
+            <input type="url" id="cust-form-tarefa" class="input" placeholder="https://...">
+          </label>
+          <label class="cust-form-full">Descrição
+            <textarea id="cust-form-descricao" class="input" rows="3" placeholder="Resumo da customização"></textarea>
+          </label>
+        </div>
+        <div class="cust-form-section">
+          <div class="cust-form-section-head">
+            <h4>Pull Requests (GitHub)</h4>
+            <button type="button" class="btn btn-secondary btn-sm" id="cust-add-pr">+ PR</button>
+          </div>
+          <div id="cust-form-pr-list" class="cust-pr-list"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="cust-form-submit">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customizações - detalhe do card -->
+  <div id="modal-customizacao-detail" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content cust-detail-modal">
+      <div class="cust-detail-header">
+        <div class="cust-detail-header-main">
+          <span id="cust-detail-status" class="cust-detail-status">A Fazer</span>
+          <h3 id="cust-detail-title">Customização</h3>
+        </div>
+        <div class="cust-detail-header-actions">
+          <button type="button" class="cust-icon-action" id="cust-detail-edit" title="Editar">
+            <span data-icon="edit" data-icon-size="18"></span>
+          </button>
+          <button type="button" class="cust-icon-action modal-close" title="Fechar">
+            <span>&times;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cust-detail-body">
+        <div class="cust-detail-left">
+          <section class="cust-detail-desc-section">
+            <h4 class="cust-section-title">Descrição</h4>
+            <div id="cust-detail-desc" class="cust-detail-desc rich-text"></div>
+          </section>
+
+          <div class="cust-info-grid">
+            <div class="cust-info-card">
+              <span class="cust-info-label">Parceiro</span>
+              <div class="cust-info-value-row">
+                <span id="cust-detail-email" class="cust-info-value">—</span>
+                <button type="button" class="cust-icon-action cust-icon-action-accent" id="cust-detail-clone-base" title="Clonar base do parceiro">
+                  <span data-icon="download" data-icon-size="16"></span>
+                </button>
+              </div>
+            </div>
+            <div class="cust-info-card">
+              <span class="cust-info-label">Links</span>
+              <div id="cust-detail-links" class="cust-detail-links"></div>
+            </div>
+          </div>
+
+          <div class="cust-detail-stats">
+            <div class="cust-detail-stat cust-stat-days">
+              <span class="cust-detail-stat-val" id="cust-stat-dias">0</span>
+              <span class="cust-detail-stat-lbl">dias no fluxo</span>
+            </div>
+            <div class="cust-detail-stat cust-stat-returns">
+              <span class="cust-detail-stat-val" id="cust-stat-retornos">0</span>
+              <span class="cust-detail-stat-lbl">retornos</span>
+            </div>
+            <div class="cust-detail-stat cust-stat-comments">
+              <span class="cust-detail-stat-val" id="cust-stat-comentarios">0</span>
+              <span class="cust-detail-stat-lbl">comentários</span>
+            </div>
+          </div>
+
+          <div class="cust-detail-chart-wrap">
+            <h4 class="cust-section-title">Histórico no fluxo</h4>
+            <div class="cust-detail-chart-body">
+              <canvas id="cust-detail-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="cust-detail-assets">
+            <div class="cust-asset-tile" id="cust-asset-doc">
+              <div class="cust-asset-tile-head">
+                <span class="cust-asset-icon cust-asset-icon-doc"><span data-icon="fileText" data-icon-size="18"></span></span>
+                <div>
+                  <h4>Documento</h4>
+                  <p id="cust-detail-doc-info" class="cust-asset-status">Nenhum anexo</p>
+                </div>
+              </div>
+              <div class="cust-asset-toolbar">
+                <button type="button" class="cust-icon-action" id="cust-detail-doc-wizard" title="Gerar documento">
+                  <span data-icon="fileText" data-icon-size="17"></span>
+                </button>
+                <button type="button" class="cust-icon-action" id="cust-detail-doc-upload" title="Enviar arquivo">
+                  <span data-icon="upload" data-icon-size="17"></span>
+                </button>
+                <input type="file" id="cust-doc-file" accept=".docx,.doc,.pdf" hidden>
+              </div>
+            </div>
+            <div class="cust-asset-tile" id="cust-asset-video">
+              <div class="cust-asset-tile-head">
+                <span class="cust-asset-icon cust-asset-icon-video"><span data-icon="play" data-icon-size="18"></span></span>
+                <div>
+                  <h4>Vídeo tutorial</h4>
+                  <p id="cust-detail-video-info" class="cust-asset-status">Nenhum anexo</p>
+                </div>
+              </div>
+              <div class="cust-asset-toolbar" id="cust-video-toolbar">
+                <button type="button" class="cust-icon-action" id="cust-detail-video-upload" title="Enviar vídeo">
+                  <span data-icon="upload" data-icon-size="17"></span>
+                </button>
+                <input type="file" id="cust-video-file" accept="video/*" hidden>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cust-detail-comments-panel">
+          <div class="cust-comments-header">
+            <h4 class="cust-section-title">Comentários</h4>
+            <span class="cust-comments-count" id="cust-comments-count-badge">0</span>
+          </div>
+          <div id="cust-detail-comments" class="cust-comments-list"></div>
+          <div class="cust-comment-compose">
+            <div class="cust-comment-avatar" id="cust-comment-avatar">?</div>
+            <div class="cust-comment-compose-inner">
+              <input type="text" id="cust-comment-autor" class="input cust-comment-autor-input" placeholder="Seu nome">
+              <div class="cust-comment-input-row">
+                <textarea id="cust-comment-texto" class="input cust-comment-textarea" rows="2" placeholder="Escreva um comentário..."></textarea>
+                <button type="button" class="cust-comment-send" id="cust-comment-submit" title="Enviar (Ctrl+Enter)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-publicacao" class="modal hidden modal-publicacao">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="pub-modal-title">Registrar publicação</h3>
+        <button type="button" class="icon-btn modal-close" title="Fechar"><span>&times;</span></button>
+      </div>
+      <form id="form-publicacao">
+        <div class="pub-form-grid">
+          <label>Data e hora da publicação
+            <input type="datetime-local" id="pub-data" class="input" required>
+          </label>
+          <label>Publicado por
+            <input type="text" id="pub-publicado-por" class="input" placeholder="Seu nome" required>
+          </label>
+        </div>
+
+        <div class="pub-form-section">
+          <h4 class="pub-form-section-title">APIs publicadas</h4>
+          <div id="pub-apis-list" class="pub-dynamic-list"></div>
+          <button type="button" class="btn btn-secondary btn-sm pub-add-row-btn" id="pub-add-api">+ Adicionar API</button>
+        </div>
+
+        <div class="pub-form-section">
+          <h4 class="pub-form-section-title">Tarefas vinculadas</h4>
+          <div id="pub-tarefas-list" class="pub-dynamic-list"></div>
+          <button type="button" class="btn btn-secondary btn-sm pub-add-row-btn" id="pub-add-tarefa">+ Adicionar tarefa</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="pub-submit-btn">Registrar publicação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-contas-config" class="modal hidden modal-contas-config">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Configurações financeiras</h3>
+        <button type="button" class="icon-btn modal-close" title="Fechar"><span>&times;</span></button>
+      </div>
+      <form id="form-contas-config" class="contas-config-grid">
+        <label><span>Receita mensal (salário)</span>
+          <input type="text" id="contas-cfg-receita" class="input input-money" data-money placeholder="R$ 0,00">
+        </label>
+        <div class="contas-form-row">
+          <label><span>Imposto mensal</span>
+            <input type="text" id="contas-cfg-imposto" class="input input-money" data-money placeholder="R$ 0,00">
+          </label>
+          <label><span>Contabilidade mensal</span>
+            <input type="text" id="contas-cfg-contabilidade" class="input input-money" data-money placeholder="R$ 0,00">
+          </label>
+        </div>
+        <hr style="border-color:var(--border);margin:1rem 0">
+        <label class="settings-check">
+          <input type="checkbox" id="contas-cfg-resumo-enabled" checked>
+          Enviar resumo no WhatsApp todo dia
+          <input type="number" id="contas-cfg-resumo-dia" class="input input-sm" min="1" max="28" style="width:60px;display:inline-block;margin:0 0.25rem"> às
+          <select id="contas-cfg-resumo-hora" class="input input-sm" style="width:auto;display:inline-block">
+            <option value="6">06:00</option>
+            <option value="7">07:00</option>
+            <option value="8" selected>08:00</option>
+            <option value="9">09:00</option>
+            <option value="12">12:00</option>
+            <option value="18">18:00</option>
+            <option value="20">20:00</option>
+          </select>
+        </label>
+        <p class="contas-config-hint">O sistema gera uma imagem com todas as contas e totais do mês. No WhatsApp vai só o título curto (ex.: <em>Resumo Financeiro — Junho/2026</em>) e a imagem. Com a API key do <a href="https://textmebot.com" target="_blank" rel="noopener">TextMeBot</a> em Configurações → Conectar, a imagem é anexada direto; sem ela, o CallMeBot envia o título + link da imagem.</p>
+        <div id="contas-resumo-feedback" class="contas-resumo-feedback hidden" role="status" aria-live="polite"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm-cal" id="btn-contas-resumo-now">Enviar resumo agora</button>
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-google-integration" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-google-help">
+      <div class="modal-header">
+        <h3 id="google-help-title"></h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div id="google-help-status" class="google-help-status"></div>
+      <div id="google-help-body" class="google-help-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-categoria" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Cadastrar Categoria</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-categoria">
+        <label>Nome da categoria</label>
+        <input type="text" id="categoria-nome" class="input" required placeholder="Ex: Docker, Git, Linux...">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+      <div class="categories-section modal-categories-section">
+        <h4>Categorias cadastradas</h4>
+        <div id="categories-list" class="tags-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Visualizar Comando -->
+  <div id="modal-comando-view" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-content-wide">
+      <div class="modal-header">
+        <h3 id="cmd-view-title">Comando</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div id="cmd-view-tags" class="cmd-view-tags"></div>
+      <pre id="cmd-view-text" class="cmd-view-text"></pre>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cmd-view-copy">Copiar comando</button>
+        <button type="button" class="btn btn-primary" id="cmd-view-edit">Editar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Comando -->
+  <div id="modal-comando" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-comando-title">Cadastrar Comando</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-comando">
+        <input type="hidden" id="comando-id">
+        <label>Título do comando</label>
+        <input type="text" id="comando-titulo" class="input" required placeholder="Ex: Listar containers">
+        <label>Categoria</label>
+        <select id="comando-categoria" class="input" required>
+          <option value="">Selecione uma categoria</option>
+        </select>
+        <label>Sistema</label>
+        <select id="comando-sistema" class="input" required>
+          <option value="">Selecione o sistema</option>
+          <option value="VendaERP">VendaERP</option>
+          <option value="eSaaS">eSaaS</option>
+        </select>
+        <label>Comando</label>
+        <textarea id="comando-texto" class="input textarea" required rows="5" placeholder="docker ps -a"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Acesso -->
+  <div id="modal-acesso" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-acesso-title">Cadastrar Acesso</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-acesso">
+        <input type="hidden" id="acesso-id">
+        <label>Título</label>
+        <input type="text" id="acesso-titulo" class="input" required placeholder="Ex: Servidor AWS, Gmail...">
+        <label>Usuário</label>
+        <input type="text" id="acesso-usuario" class="input" placeholder="email ou usuário">
+        <label>Senha</label>
+        <div class="password-field">
+          <input type="password" id="acesso-senha" class="input" placeholder="senha">
+          <button type="button" class="btn-icon" id="toggle-senha" title="Mostrar/ocultar"><span data-icon="eye" data-icon-size="18"></span></button>
+        </div>
+        <label>URL</label>
+        <input type="text" id="acesso-url" class="input" placeholder="https://...">
+        <label>Observações</label>
+        <textarea id="acesso-obs" class="input textarea" rows="3" placeholder="Informações adicionais..."></textarea>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalhe Acesso -->
+  <div id="modal-acesso-detalhe" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="detalhe-acesso-titulo"></h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn icon-edit" id="detalhe-acesso-editar" title="Editar"></button>
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div id="detalhe-acesso-body" class="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Agendamento -->
+  <div id="modal-agendamento" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-agendamento modal-agendamento-form">
+      <div id="agendamento-day-view">
+        <div class="agendamento-day-header">
+          <div>
+            <p class="agendamento-day-weekday" id="agendamento-dia-weekday"></p>
+            <h3 id="agendamento-dia-label"></h3>
+          </div>
+          <div class="modal-header-actions">
+            <button type="button" class="btn btn-primary btn-sm-cal" id="btn-novo-agendamento">+ Novo</button>
+            <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+          </div>
+        </div>
+        <div id="agendamento-dia-list" class="agendamento-dia-list"></div>
+        <p id="agendamento-dia-empty" class="agendamento-dia-empty hidden">Nenhum agendamento neste dia.</p>
+      </div>
+
+      <div id="agendamento-form-view" class="hidden">
+        <div class="modal-header">
+          <h3 id="agendamento-form-title">Novo agendamento</h3>
+          <div class="modal-header-actions">
+            <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+          </div>
+        </div>
+        <form id="form-agendamento">
+          <input type="hidden" id="agendamento-id">
+          <input type="hidden" id="agendamento-recorrencia-id">
+
+          <div class="agendamento-tipo-tabs" role="tablist">
+            <button type="button" class="agendamento-tipo-tab active" data-tipo="unico" id="tab-agendamento-unico">Único</button>
+            <button type="button" class="agendamento-tipo-tab" data-tipo="recorrente" id="tab-agendamento-recorrente">Recorrente</button>
+          </div>
+
+          <label>Título</label>
+          <input type="text" id="agendamento-titulo" class="input" required placeholder="Ex: Publicar backlog, Daily...">
+
+          <label>Tipo</label>
+          <select id="agendamento-tipo" class="input">
+            <option value="reuniao">Reunião</option>
+            <option value="backup">Backup</option>
+            <option value="desenvolvimento">Desenvolvimento</option>
+            <option value="planejamento">Planejamento</option>
+            <option value="rotina">Rotina</option>
+            <option value="outro">Outro</option>
+          </select>
+
+          <div id="agendamento-campo-data" class="form-row">
+            <div class="form-col">
+              <label>Data</label>
+              <input type="date" id="agendamento-data" class="input">
+            </div>
+            <div class="form-col">
+              <label>Hora</label>
+              <input type="time" id="agendamento-hora" class="input" required>
+            </div>
+          </div>
+
+          <div id="agendamento-campo-recorrente" class="hidden">
+            <label>Dias da semana</label>
+            <div class="dias-semana-presets">
+              <button type="button" class="btn btn-secondary btn-xs" data-preset="seg-qui">Seg–Qui</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-preset="seg-sex">Seg e Sex</button>
+              <button type="button" class="btn btn-secondary btn-xs" data-preset="dias-uteis">Dias úteis</button>
+            </div>
+            <div id="agendamento-dias-semana" class="dias-semana-chips">
+              <button type="button" class="dia-chip" data-dia="0">Dom</button>
+              <button type="button" class="dia-chip" data-dia="1">Seg</button>
+              <button type="button" class="dia-chip" data-dia="2">Ter</button>
+              <button type="button" class="dia-chip" data-dia="3">Qua</button>
+              <button type="button" class="dia-chip" data-dia="4">Qui</button>
+              <button type="button" class="dia-chip" data-dia="5">Sex</button>
+              <button type="button" class="dia-chip" data-dia="6">Sáb</button>
+            </div>
+            <div class="form-row">
+              <div class="form-col">
+                <label>Início (opcional)</label>
+                <input type="date" id="agendamento-rec-inicio" class="input">
+              </div>
+              <div class="form-col">
+                <label>Término (opcional)</label>
+                <input type="date" id="agendamento-rec-fim" class="input">
+              </div>
+            </div>
+          </div>
+
+          <label>Descrição</label>
+          <textarea id="agendamento-descricao" class="input textarea" rows="3" placeholder="Detalhes, links, checklist..."></textarea>
+          <div id="agendamento-rec-actions" class="agendamento-rec-actions hidden">
+            <button type="button" class="btn btn-secondary btn-sm-cal" id="agendamento-duplicar">Duplicar rotina</button>
+            <button type="button" class="btn btn-secondary btn-sm-cal" id="agendamento-pausar">Pausar rotina</button>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="agendamento-voltar">Voltar</button>
+            <button type="button" class="icon-btn icon-delete hidden" id="agendamento-excluir" title="Excluir"></button>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tutorial -->
+  <div id="modal-tutorial" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="tutorial-form-title">Novo Tutorial</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-tutorial">
+        <input type="hidden" id="tutorial-id">
+        <label>Título do tutorial</label>
+        <input type="text" id="tutorial-titulo" class="input" required placeholder="Ex: Como configurar o MongoDB">
+        <label>Categoria</label>
+        <div class="input-with-action">
+          <select id="tutorial-categoria" class="input">
+            <option value="">Sem categoria</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-tutorial-nova-cat" title="Nova categoria">+</button>
+        </div>
+        <label>Vídeo do computador</label>
+        <p id="tutorial-video-hint" class="form-hint hidden">Deixe em branco para manter o vídeo atual.</p>
+        <div class="file-picker">
+          <input type="file" id="tutorial-video" accept="video/*" hidden>
+          <button type="button" class="btn btn-secondary" id="btn-buscar-video"><span class="btn-icon-left" data-icon="folder" data-icon-size="15"></span> Buscar vídeo</button>
+          <span id="tutorial-video-name" class="file-name">Nenhum arquivo selecionado</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Player Vídeo -->
+  <div id="modal-video-player" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-video-wide">
+      <div class="modal-header">
+        <h3 id="video-player-title"></h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <video id="video-player" controls autoplay class="video-player-el"></video>
+    </div>
+  </div>
+
+  <!-- Modal Passo a Passo (criar/editar) -->
+  <div id="modal-passo-form" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-passo-wide">
+      <div class="modal-header">
+        <h3 id="passo-form-title">Novo Passo a Passo</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-passo">
+        <input type="hidden" id="passo-id">
+        <label>Título</label>
+        <input type="text" id="passo-titulo" class="input" required placeholder="Ex: Deploy da aplicação">
+        <label>Categoria</label>
+        <div class="input-with-action">
+          <select id="passo-categoria" class="input">
+            <option value="">Sem categoria</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-passo-nova-cat" title="Nova categoria">+</button>
+        </div>
+        <div class="passo-steps-editor">
+          <div class="passo-steps-header">
+            <div class="passo-steps-header-left">
+              <h4>Passos <span class="passo-steps-count" id="passo-steps-count">0</span></h4>
+              <div class="passo-templates">
+                <span class="passo-templates-label">Modelos:</span>
+                <button type="button" class="btn btn-secondary btn-xs passo-template-btn" data-template="config">⚙️ Config</button>
+                <button type="button" class="btn btn-secondary btn-xs passo-template-btn" data-template="acao">▶️ Ação</button>
+                <button type="button" class="btn btn-secondary btn-xs passo-template-btn" data-template="validacao">✅ Validar</button>
+                <button type="button" class="btn btn-secondary btn-xs passo-template-btn" data-template="resultado">🎯 Resultado</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-xs" id="btn-add-passo-step">+ Adicionar passo</button>
+          </div>
+          <p class="passo-editor-hint">Arraste os passos para reordenar · Use os modelos para começar mais rápido</p>
+          <div id="passo-steps-list"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Passo a Passo (visualizar mapa) -->
+  <div id="modal-passo-view" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-passo-wide modal-passo-viewer">
+      <div class="modal-header">
+        <div class="passo-view-header-info">
+          <h3 id="passo-view-title"></h3>
+          <div id="passo-view-meta" class="passo-view-meta"></div>
+        </div>
+        <div class="modal-header-actions">
+          <button type="button" class="btn btn-secondary btn-sm-cal" id="passo-view-reset-progress" title="Zerar progresso">Reiniciar</button>
+          <button type="button" class="btn btn-secondary btn-sm-cal" id="passo-view-export-docs" title="Exportar para Google Docs">Exportar Docs</button>
+          <button type="button" class="icon-btn icon-edit" id="passo-view-editar" title="Editar"></button>
+          <button type="button" class="icon-btn icon-delete" id="passo-view-excluir" title="Excluir"></button>
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <div class="passo-view-layout">
+        <aside class="passo-view-sidebar" id="passo-view-sidebar" aria-label="Navegação dos passos"></aside>
+        <div class="passo-view-main">
+          <div class="passo-view-toolbar">
+            <div class="passo-view-progress-wrap">
+              <div class="passo-view-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div class="passo-view-progress-fill" id="passo-view-progress-fill"></div>
+              </div>
+              <span class="passo-view-progress-text" id="passo-view-progress-text">0 / 0</span>
+            </div>
+            <div class="passo-view-modes">
+              <button type="button" class="passo-mode-btn active" data-mode="lista" title="Ver todos os passos">Lista</button>
+              <button type="button" class="passo-mode-btn" data-mode="guia" title="Um passo por vez">Guia</button>
+            </div>
+          </div>
+          <div id="passo-timeline" class="passo-timeline"></div>
+          <div class="passo-view-controls hidden" id="passo-view-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="passo-view-prev">← Anterior</button>
+            <span class="passo-view-step-indicator" id="passo-view-step-indicator">1 / 1</span>
+            <button type="button" class="btn btn-primary btn-sm" id="passo-view-next">Próximo →</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="passo-view-mark-done">✓ Concluir passo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Categoria Guia (Tutorial / Passo a Passo) -->
+  <div id="modal-guia-categoria" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Categorias — Tutorial e Passo a Passo</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-guia-categoria">
+        <label>Nome da categoria</label>
+        <input type="text" id="guia-categoria-nome" class="input" required placeholder="Ex: Deploy, Front-end, MongoDB...">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+      <div class="guia-categorias-section">
+        <h4>Categorias cadastradas</h4>
+        <div id="guia-categorias-list" class="tags-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tarefa -->
+  <div id="modal-tarefa" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="tarefa-form-title">Nova Tarefa</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-tarefa">
+        <input type="hidden" id="tarefa-id">
+        <label>Título</label>
+        <input type="text" id="tarefa-titulo" class="input" required placeholder="Ex: Revisar deploy do front">
+        <label>Descrição</label>
+        <textarea id="tarefa-descricao" class="input textarea" rows="4" placeholder="Detalhes da tarefa..."></textarea>
+        <label>Tipo</label>
+        <div class="input-with-action">
+          <select id="tarefa-tipo" class="input" required>
+            <option value="">Selecione o tipo</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-tarefa-novo-tipo" title="Novo tipo">+</button>
+        </div>
+        <label>Data</label>
+        <input type="date" id="tarefa-data" class="input" required>
+        <label>Prioridade</label>
+        <select id="tarefa-prioridade" class="input">
+          <option value="alta">Alta</option>
+          <option value="media" selected>Média</option>
+          <option value="baixa">Baixa</option>
+        </select>
+        <label>Status</label>
+        <select id="tarefa-status" class="input">
+          <option value="a_fazer">A Fazer</option>
+          <option value="em_andamento">Em Andamento</option>
+          <option value="concluido">Concluído</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tipo de Tarefa -->
+  <div id="modal-tarefa-tipo" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Tipos de Tarefa</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+      <form id="form-tarefa-tipo">
+        <label>Nome do tipo</label>
+        <input type="text" id="tarefa-tipo-nome" class="input" required placeholder="Ex: Desenvolvimento, Reunião...">
+        <label>Cor</label>
+        <div id="tarefa-tipo-cores" class="tarefa-tipo-cores"></div>
+        <input type="hidden" id="tarefa-tipo-cor" value="0">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+      </form>
+      <div class="tarefa-tipos-section">
+        <h4>Tipos cadastrados</h4>
+        <div id="tarefa-tipos-list" class="tarefa-tipos-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Baixar Base -->
+  <div id="modal-baixar-base" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-baixar-base">
+      <div class="modal-header">
+        <h3>Baixar Base do parceiro/cliente</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div id="base-download-step-sistema">
+        <p class="modal-sub">Selecione o sistema de origem:</p>
+        <div class="base-sistema-options">
+          <button type="button" class="base-sistema-btn" data-sistema="vendaerp">
+            <span class="base-sistema-name">vendaERP</span>
+            <span class="base-sistema-desc">aprendaerp.com.br</span>
+          </button>
+          <button type="button" class="base-sistema-btn" data-sistema="esaas">
+            <span class="base-sistema-name">eSaaS</span>
+            <span class="base-sistema-desc">esaas.com.br</span>
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="base-download-step-email" class="hidden">
+        <p class="modal-sub">Sistema selecionado: <strong id="base-download-sistema-label"></strong></p>
+        <div class="form-group">
+          <label for="base-download-email">E-mail do parceiro/cliente</label>
+          <input type="email" id="base-download-email" class="input" placeholder="email@empresa.com.br" autocomplete="email">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="base-download-voltar">Voltar</button>
+          <button type="button" class="btn btn-primary" id="base-download-confirmar">Confirmar</button>
+        </div>
+      </div>
+
+      <div id="base-download-step-resultado" class="hidden">
+        <p class="modal-sub">Comando gerado — copie manualmente ou execute automaticamente:</p>
+        <div id="base-download-info" class="base-download-info"></div>
+        <div class="base-download-actions">
+          <button type="button" class="btn btn-secondary" id="base-download-copiar">
+            <span data-icon="copy" data-icon-size="14"></span>
+            Copiar comando
+          </button>
+          <button type="button" class="btn btn-primary" id="base-download-executar">Executar no terminal</button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="base-download-voltar-resultado">Voltar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Subir Base Homologação VENDA ERP -->
+  <div id="modal-homolog-base" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-baixar-base">
+      <div class="modal-header">
+        <h3>Subir Base Homologação VENDA ERP</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div id="homolog-step-vpn">
+        <div class="homolog-vpn-alert">
+          <span class="homolog-vpn-icon" data-icon="bell" data-icon-size="28"></span>
+          <div>
+            <strong>Ative a VPN antes de continuar</strong>
+            <p>Este processo só funciona com a <strong>VPN da empresa conectada</strong>. Sem VPN, o mongodump não alcança os servidores de produção.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+          <button type="button" class="btn btn-primary" id="homolog-vpn-continuar">VPN ativa — Continuar</button>
+        </div>
+      </div>
+
+      <div id="homolog-step-email" class="hidden">
+        <p class="modal-sub">Digite o e-mail da base do parceiro do <strong>Venda ERP</strong> que vamos subir para homologação:</p>
+        <div class="form-group">
+          <label for="homolog-email">E-mail do parceiro</label>
+          <input type="email" id="homolog-email" class="input" placeholder="parceiro@empresa.com.br" autocomplete="email" inputmode="email" spellcheck="false">
+          <p id="homolog-email-hint" class="form-hint input-hint-error hidden"></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="homolog-voltar-email">Voltar</button>
+          <button type="button" class="btn btn-primary" id="homolog-confirmar">Gerar comando</button>
+        </div>
+      </div>
+
+      <div id="homolog-step-resultado" class="hidden">
+        <div class="homolog-vpn-alert homolog-vpn-alert-compact">
+          <span class="homolog-vpn-icon" data-icon="bell" data-icon-size="20"></span>
+          <p><strong>Lembrete:</strong> mantenha a VPN ativa durante toda a execução.</p>
+        </div>
+        <p class="modal-sub">Comando gerado — copie manualmente ou execute automaticamente:</p>
+        <div id="homolog-info" class="base-download-info"></div>
+        <div class="base-download-actions">
+          <button type="button" class="btn btn-secondary" id="homolog-copiar">
+            <span data-icon="copy" data-icon-size="14"></span>
+            Copiar comando
+          </button>
+          <button type="button" class="btn btn-primary" id="homolog-executar">Executar no terminal</button>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="homolog-voltar-resultado">Voltar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner lembrete agendamento -->
+  <div id="reminder-banner" class="reminder-banner hidden">
+    <div class="reminder-banner-inner">
+      <div class="reminder-icon" data-icon="bell" data-icon-size="24"></div>
+      <div class="reminder-content">
+        <p class="reminder-title" id="reminder-title"></p>
+        <p class="reminder-message" id="reminder-message"></p>
+        <p class="reminder-time" id="reminder-time"></p>
+      </div>
+      <button type="button" class="reminder-close" id="reminder-close" title="Fechar">✕</button>
+    </div>
+  </div>
+
+  <!-- Modal Documento Customização -->
+  <div id="modal-customizacao" class="modal hidden">
+    <div class="modal-overlay"></div>
+    <div class="modal-content modal-customizacao">
+      <div class="modal-header">
+        <h3>Criar Documento de Customização</h3>
+        <div class="modal-header-actions">
+          <button type="button" class="icon-btn modal-close" title="Fechar" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div class="cust-steps-bar">
+        <div class="cust-step-indicator active" data-step="1"><span>1</span> Título</div>
+        <div class="cust-step-line"></div>
+        <div class="cust-step-indicator" data-step="2"><span>2</span> O que foi feito</div>
+        <div class="cust-step-line"></div>
+        <div class="cust-step-indicator" data-step="3"><span>3</span> Fluxo</div>
+      </div>
+
+      <div class="cust-wizard-body">
+        <div class="cust-wizard-main">
+          <div id="cust-panel-1" class="cust-panel active">
+            <p class="modal-sub">Informe o título da customização. O documento seguirá o template <strong>CUSTOMIZAÇÃO | {título}</strong>.</p>
+            <label for="cust-titulo">Título da customização</label>
+            <input type="text" id="cust-titulo" class="input" placeholder="Ex: Tabela de Frete por Região" maxlength="120">
+          </div>
+
+          <div id="cust-panel-2" class="cust-panel hidden">
+            <p class="modal-sub">Descreva o que foi feito na customização. Use a barra de ferramentas para formatar o texto.</p>
+            <div class="cust-editor-wrap">
+              <div class="cust-toolbar" id="cust-toolbar-desc">
+                <button type="button" class="cust-tool-btn" data-cmd="bold" title="Negrito"><b>B</b></button>
+                <button type="button" class="cust-tool-btn" data-cmd="italic" title="Itálico"><i>I</i></button>
+                <button type="button" class="cust-tool-btn" data-cmd="underline" title="Sublinhado"><u>U</u></button>
+                <span class="cust-tool-sep"></span>
+                <input type="color" class="cust-tool-color" id="cust-color-desc" value="#1e40af" title="Cor do texto">
+                <button type="button" class="cust-tool-btn" data-cmd="insertUnorderedList" title="Lista">•≡</button>
+                <button type="button" class="cust-tool-btn" data-cmd="insertParagraph" title="Nova linha">↵</button>
+                <span class="cust-tool-sep"></span>
+                <button type="button" class="cust-tool-btn" id="cust-emoji-desc" title="Emoji">😀</button>
+                <button type="button" class="cust-tool-btn" id="cust-img-desc" title="Inserir imagem">🖼</button>
+                <input type="file" id="cust-img-desc-file" class="hidden" accept="image/*">
+              </div>
+              <div id="cust-descricao" class="cust-editor" contenteditable="true" data-placeholder="Explique o objetivo, escopo e o que foi alterado no sistema..."></div>
+            </div>
+          </div>
+
+          <div id="cust-panel-3" class="cust-panel hidden">
+            <div class="cust-flow-intro">
+              <div class="cust-flow-intro-text">
+                <h4 class="cust-flow-title">Fluxo para testar</h4>
+                <p class="modal-sub">Monte a sequência que o cliente ou QA deve seguir. Cada passo vira um bloco visual no documento final.</p>
+              </div>
+              <div class="cust-flow-stats" id="cust-flow-stats">
+                <span class="cust-stat-pill"><strong id="cust-stat-count">0</strong> passos</span>
+              </div>
+            </div>
+
+            <div class="cust-template-bar">
+              <span class="cust-template-label">Modelos rápidos:</span>
+              <div class="cust-template-btns" id="cust-template-btns"></div>
+            </div>
+
+            <div class="cust-saved-bar">
+              <div class="cust-saved-header">
+                <span class="cust-template-label">Fluxos salvos:</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="cust-save-flow-btn">💾 Salvar fluxo atual</button>
+              </div>
+              <div id="cust-saved-list" class="cust-saved-list">
+                <p class="cust-saved-empty">Nenhum fluxo salvo ainda</p>
+              </div>
+            </div>
+
+            <div id="cust-passos-list" class="cust-passos-list cust-timeline"></div>
+
+            <button type="button" class="cust-add-passo-btn" id="cust-add-passo">
+              <span class="cust-add-icon">+</span>
+              <span>Adicionar passo</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="cust-wizard-preview">
+          <div class="cust-preview-header">
+            <span data-icon="eye" data-icon-size="16"></span>
+            <h4>Pré-visualização</h4>
+          </div>
+          <div id="cust-preview-doc" class="cust-preview-page"></div>
+        </aside>
+      </div>
+
+      <div class="cust-wizard-footer">
+        <button type="button" class="btn btn-secondary modal-close">Cancelar</button>
+        <div class="cust-footer-nav">
+          <button type="button" class="btn btn-secondary" id="cust-btn-voltar" disabled>Voltar</button>
+          <button type="button" class="btn btn-primary" id="cust-btn-proximo">Próximo</button>
+          <button type="button" class="btn btn-secondary hidden" id="cust-btn-download">Baixar DOCX</button>
+          <button type="button" class="btn btn-primary hidden" id="cust-btn-export">Google Docs</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emoji picker -->
+  <div id="cust-emoji-picker" class="cust-emoji-picker hidden"></div>
+
+  <!-- Atalhos rápidos -->
+  <div class="fab-quick" id="fab-quick">
+    <div class="fab-menu hidden" id="fab-menu" role="menu" aria-label="Atalhos externos">
+      <button type="button" class="fab-menu-item" id="fab-customizacao-doc" role="menuitem">
+        <span class="fab-menu-icon" data-icon="fileText" data-icon-size="18"></span>
+        <span>Criar Documento Customização</span>
+      </button>
+      <button type="button" class="fab-menu-item" id="fab-baixar-base" role="menuitem">
+        <span class="fab-menu-icon" data-icon="download" data-icon-size="18"></span>
+        <span>Baixar Base</span>
+      </button>
+      <button type="button" class="fab-menu-item" id="fab-homolog-base" role="menuitem">
+        <span class="fab-menu-icon" data-icon="upload" data-icon-size="18"></span>
+        <span>Subir Base Homologação VENDA ERP</span>
+      </button>
+    </div>
+    <button type="button" class="fab-trigger" id="fab-trigger" aria-label="Atalhos rápidos" aria-expanded="false" aria-controls="fab-menu">
+      <span data-icon="grid" data-icon-size="22"></span>
+    </button>
+  </div>
+
+  <div id="contas-resumo-capture" class="contas-resumo-capture-host" aria-hidden="true"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/js/google-integration-help.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/brand-icons.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/commands.js"></script>
+  <script src="/js/accesses.js"></script>
+  <script src="/js/sheets-export.js"></script>
+  <script src="/js/docs-export.js"></script>
+  <script src="/js/calendar.js"></script>
+  <script src="/js/reminders.js"></script>
+  <script src="/js/passoapasso.js"></script>
+  <script src="/js/tarefas.js"></script>
+  <script src="/js/diagram-editor.js"></script>
+  <script src="/js/diagramas.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <script src="/js/money-input.js"></script>
+  <script src="/js/contas.js"></script>
+  <script src="/js/publicacoes.js"></script>
+  <script src="/js/customizacoes.js"></script>
+  <script src="/js/base-download.js"></script>
+  <script src="/js/homologacao-base.js"></script>
+  <script src="/js/customizacao-doc.js"></script>
+</body>
+</html>

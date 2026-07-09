@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Meus Comandos</title>
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body class="login-body">
+  <div class="login-bg">
+    <div class="login-bg-grid"></div>
+    <div class="login-bg-glow login-bg-glow-1"></div>
+    <div class="login-bg-glow login-bg-glow-2"></div>
+  </div>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="login-logo" id="login-logo" data-icon="logo" data-icon-size="36"></div>
+        <h1 class="login-title">Meus Comandos</h1>
+        <p class="login-subtitle">Seu painel pessoal de comandos, acessos e tarefas</p>
+      </div>
+
+      <form id="login-form" class="login-form" autocomplete="on">
+        <div class="login-field">
+          <label for="login-usuario">Usuário</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon" data-icon="user" data-icon-size="18"></span>
+            <input type="text" id="login-usuario" class="login-input" placeholder="Digite seu usuário" required autofocus>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="login-senha">Senha</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon" data-icon="lock" data-icon-size="18"></span>
+            <input type="password" id="login-senha" class="login-input" placeholder="Digite sua senha" required>
+            <button type="button" class="login-toggle-pw" id="login-toggle-pw" title="Mostrar senha">
+              <span data-icon="eye" data-icon-size="18"></span>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="login-error hidden"></p>
+
+        <button type="submit" class="login-btn" id="login-submit">
+          <span>Entrar</span>
+          <span class="login-btn-arrow" data-icon="arrow" data-icon-size="18"></span>
+        </button>
+      </form>
+
+      <p class="login-footer">Acesso local · dados salvos no seu computador</p>
+    </div>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

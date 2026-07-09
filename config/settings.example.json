@@ -1,0 +1,12 @@
+{
+  "googleDrive": {
+    "uploadOnBackup": true,
+    "folderId": null
+  },
+  "googleCalendar": {
+    "syncEnabled": true,
+    "syncOnOpen": true,
+    "calendarId": "primary",
+    "lastSyncAt": null
+  }
+}

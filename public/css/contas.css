@@ -1,0 +1,745 @@
+/* Contas Financeiras */
+.contas-page .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.contas-page .tarefas-date-label {
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.contas-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.contas-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.contas-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.contas-tab.active {
+  background: rgba(79, 140, 255, 0.15);
+  color: var(--accent);
+}
+
+.contas-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.contas-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+}
+
+.contas-stat-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.contas-stat-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.contas-stat-value.contas-stat-green { color: #10b981; }
+.contas-stat-value.contas-stat-amber { color: #f59e0b; }
+.contas-stat-value.contas-stat-red { color: #ef4444; }
+
+.contas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.65rem;
+}
+
+.conta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.conta-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--conta-cor, #3b82f6);
+}
+
+.conta-card:hover {
+  border-color: rgba(79, 140, 255, 0.45);
+}
+
+.conta-card-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: var(--text);
+}
+
+.conta-card-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.conta-card-row strong {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.conta-card-progress {
+  margin-top: 0.45rem;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.conta-card-progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--conta-cor, #3b82f6);
+  transition: width 0.3s ease;
+}
+
+.conta-card-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.65rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.15);
+  color: #6ee7b7;
+}
+
+.conta-card-badge.pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fcd34d;
+}
+
+.contas-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Dashboard compacto */
+.cdash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.cdash-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+}
+
+.cdash-panel-wide {
+  grid-column: 1 / -1;
+}
+
+.cdash-title {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cdash-title span {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.7;
+}
+
+.cdash-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cdash-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+}
+
+.cdash-label {
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cdash-bar-track {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.cdash-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  min-width: 2px;
+  transition: width 0.3s ease;
+}
+
+.cdash-val {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  min-width: 4.5rem;
+  text-align: right;
+}
+
+.cdash-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cdash-prev-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  gap: 0.5rem;
+}
+
+.cdash-prev-row span:first-child {
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cdash-prev-row span:last-child {
+  color: var(--text-muted);
+  white-space: nowrap;
+  font-size: 0.68rem;
+}
+
+.cdash-prev-badge {
+  background: rgba(79, 140, 255, 0.15);
+  color: var(--accent);
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.cdash-sobra-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.25rem;
+}
+
+.cdash-sobra-cell {
+  text-align: center;
+  padding: 0.25rem 0.1rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.cdash-sobra-cell:hover {
+  background: rgba(79, 140, 255, 0.08);
+}
+
+.cdash-sobra-cell.active {
+  border-color: var(--accent);
+  background: rgba(79, 140, 255, 0.12);
+}
+
+.cdash-sobra-cell.pos { border-color: rgba(16, 185, 129, 0.3); }
+.cdash-sobra-cell.neg { border-color: rgba(239, 68, 68, 0.3); }
+
+.cdash-sobra-mes {
+  display: block;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  margin-bottom: 0.1rem;
+}
+
+.cdash-sobra-val {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cdash-sobra-cell.pos .cdash-sobra-val { color: #6ee7b7; }
+.cdash-sobra-cell.neg .cdash-sobra-val { color: #fca5a5; }
+
+.cdash-empty {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 0.25rem 0;
+}
+
+.cdash-mes-panel {
+  order: -1;
+}
+
+.cdash-mes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.cdash-mes-header .cdash-title {
+  margin: 0;
+}
+
+.cdash-mes-select {
+  min-width: 130px;
+  font-size: 0.78rem;
+}
+
+.cdash-mes-resumo {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.cdash-mes-stat {
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
+.cdash-mes-stat label {
+  display: block;
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+}
+
+.cdash-mes-stat strong {
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.cdash-mes-stat.pos strong { color: #6ee7b7; }
+.cdash-mes-stat.neg strong { color: #fca5a5; }
+
+.cdash-mes-dica {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  margin-bottom: 0.55rem;
+  border: 1px solid var(--border);
+}
+
+.cdash-mes-dica.positivo {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #a7f3d0;
+}
+
+.cdash-mes-dica.alerta {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+}
+
+.cdash-mes-dica.neutro {
+  background: rgba(79, 140, 255, 0.08);
+  border-color: rgba(79, 140, 255, 0.2);
+  color: #bfdbfe;
+}
+
+.cdash-mes-head-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto auto auto;
+  gap: 0.45rem;
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0 0.4rem 0.2rem;
+}
+
+.cdash-mes-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto auto auto auto;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  padding: 0.35rem 0.4rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.cdash-mes-row.is-pago {
+  opacity: 0.65;
+}
+
+.cdash-mes-row-name {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cdash-mes-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cdash-mes-row-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cdash-mes-val {
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cdash-mes-badge {
+  font-size: 0.58rem;
+  font-weight: 600;
+  padding: 0.1rem 0.35rem;
+  border-radius: 99px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cdash-mes-badge.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+.cdash-mes-badge.pend { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+.cdash-mes-badge.rec { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+
+.cdash-mes-meta {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cdash-mes-fixas {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  padding: 0.35rem 0.4rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.cdash-mes-fixas strong {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .contas-stats { grid-template-columns: repeat(2, 1fr); }
+  .cdash-grid { grid-template-columns: 1fr; }
+  .cdash-sobra-grid { grid-template-columns: repeat(6, 1fr); }
+  .cdash-mes-resumo { grid-template-columns: repeat(2, 1fr); }
+  .cdash-mes-row {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .cdash-mes-row-name { grid-column: 1 / -1; }
+}
+
+/* Modal conta */
+.modal-conta-wide .modal-content {
+  max-width: 520px;
+  width: 95vw;
+  padding: 0.85rem 1rem;
+}
+
+.modal-conta-wide .modal-header {
+  margin-bottom: 0.5rem;
+}
+
+.modal-conta-wide .modal-header h3 {
+  font-size: 1rem;
+}
+
+.conta-modal-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+  padding: 0.45rem 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+}
+
+.conta-modal-summary-item {
+  text-align: center;
+}
+
+.conta-modal-summary-item span {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.conta-modal-summary-item strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-top: 0.1rem;
+  transition: color 0.15s;
+}
+
+.conta-modal-summary-item strong.updated {
+  color: var(--accent);
+}
+
+.conta-modal-hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 0 0 0.4rem;
+}
+
+.conta-pagamentos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.conta-pagamentos-table th,
+.conta-pagamentos-table td {
+  padding: 0.28rem 0.35rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.conta-pagamentos-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.conta-pagamentos-table tr.pago td {
+  opacity: 0.55;
+}
+
+.conta-pagamentos-table tr.pago .conta-valor-input {
+  text-decoration: line-through;
+}
+
+.conta-valor-input {
+  width: 80px;
+  padding: 0.2rem 0.35rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.conta-pago-check {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.conta-pagamentos-wrap {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.conta-pagamentos-toolbar {
+  margin: 0.5rem 0 0.65rem;
+}
+
+.conta-parcela-del {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.15rem 0.35rem;
+}
+
+.conta-parcela-del:hover {
+  color: var(--danger);
+}
+
+.conta-pagamentos-table th:last-child,
+.conta-pagamentos-table td:last-child {
+  width: 36px;
+  text-align: center;
+}
+
+.modal-contas-config .modal-content {
+  max-width: 440px;
+}
+
+.contas-config-grid label {
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.contas-config-grid label span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.contas-config-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+.contas-resumo-feedback {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.contas-resumo-feedback.hidden {
+  display: none;
+}
+
+.contas-resumo-feedback.is-loading {
+  background: rgba(79, 140, 255, 0.12);
+  border: 1px solid rgba(79, 140, 255, 0.35);
+  color: var(--accent);
+}
+
+.contas-resumo-feedback.is-success {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.contas-resumo-feedback.is-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
+.contas-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.conta-color-picker {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.conta-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.conta-color-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.input-money {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.conta-recorrente-check {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.82rem;
+}
+
+.conta-recorrente-hint {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.contas-resumo-capture-host {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 720px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}

@@ -1,0 +1,13 @@
+backups/
+node_modules/
+uploads/
+logs/
+config/settings.json
+config/google-drive-tokens.json
+config/email-notifications-state.json
+documentos/_temp.zip
+documentos/_test.zip
+documentos/_template_extract/
+documentos/_test_out/
+*.bat
+*.txt
